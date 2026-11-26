@@ -358,7 +358,7 @@ fbq('init',id);fbq('track','PageView');})();
         method:'POST',headers:{'content-type':'application/vnd.api+json','revision':'2024-10-15'},
         body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'Waitlist '+form+(utm.utm_source?' / '+utm.utm_source:''),profile:{data:{type:'profile',attributes:{email:v,properties:props,subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}}}}}},relationships:{list:{data:{type:'list',id:C.KLAVIYO_LIST_ID}}}}})
       }).then(function(r){
-        if(!r.ok){return r.text().then(function(t){console.error('Klaviyo signup failed',r.status,t);throw new Error('code '+r.status);});}
+        if(!r.ok){return r.text().then(function(t){console.error('Klaviyo signup failed',r.status,t);var d='';try{var e=JSON.parse(t).errors[0];d=(e.detail||e.title||'')+(e.source&&e.source.pointer?' at '+e.source.pointer:'');}catch(x){}throw new Error('code '+r.status+(d?': '+d.slice(0,160):''));});}
         if(window.fbq) fbq('track','Lead',{content_name:'waitlist'},{eventID:eventId});
         setJoined();
       }).catch(function(err){

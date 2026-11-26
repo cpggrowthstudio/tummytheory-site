@@ -87,7 +87,7 @@ fbq('init',id);fbq('track','PageView');})();
 <input id="hero-email" type="email" autocomplete="email" placeholder="you@email.com" style="flex: 1 1 240px; min-width: 0; min-height: 56px; padding: 0 24px; background: #FFFFFF; color: #0E1A44; border: 1.5px solid #D9DEE8; border-radius: 9999px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; box-sizing: border-box">
 <button type="button" data-join style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border-radius: 9999px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; box-sizing: border-box; background: #0E1A44; color: #FFFFFF">Join the list</button>
 </div>
-<label for="hero-consent" style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 20px; color: #0E1A44; cursor: pointer"><input id="hero-consent" type="checkbox" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: #D4F23A">Yes, email me about Tummy Theory, including the launch. Unsubscribe anytime.</label>
+<div class="tt-consent" style="font-size: 14px; line-height: 20px; color: #0E1A44">By joining, you agree to get emails from Tummy Theory about the launch. Unsubscribe anytime.</div>
 <div style="font-size: 14px; line-height: 20px; color: #4B5470">Coming soon. Not yet for sale. No payment now.</div>
 </div>
 </div>
@@ -224,7 +224,7 @@ fbq('init',id);fbq('track','PageView');})();
 <input id="offer-email" type="email" autocomplete="email" placeholder="you@email.com" style="flex: 1 1 240px; min-width: 0; min-height: 56px; padding: 0 24px; background: #FFFFFF; color: #0E1A44; border: 1.5px solid transparent; border-radius: 9999px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; box-sizing: border-box">
 <button type="button" data-join style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border-radius: 9999px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; box-sizing: border-box; background: #D4F23A; color: #0E1A44">Join the list</button>
 </div>
-<label for="offer-consent" style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 20px; color: #FFFFFF; cursor: pointer"><input id="offer-consent" type="checkbox" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: #D4F23A">Yes, email me about Tummy Theory, including the launch. Unsubscribe anytime.</label>
+<div class="tt-consent" style="font-size: 14px; line-height: 20px; color: #FFFFFF">By joining, you agree to get emails from Tummy Theory about the launch. Unsubscribe anytime.</div>
 <div style="font-size: 14px; line-height: 20px; color: rgba(255,255,255,0.78)">Coming soon. Not yet for sale. No payment now.</div>
 </div>
 </div>
@@ -288,29 +288,28 @@ fbq('init',id);fbq('track','PageView');})();
     var v=q.get(k); try{ if(v){sessionStorage.setItem(k,v);} else {v=sessionStorage.getItem(k);} }catch(e){}
     if(v) utm[k]=v.slice(0,100);
   });
-  function showErr(wrap,msg){var e=wrap.querySelector('.tt-err');if(!e){e=document.createElement('div');e.className='tt-err';e.setAttribute('role','alert');wrap.appendChild(e);}e.textContent=msg;}
+  function showErr(wrap,msg){var e=wrap.querySelector('.tt-err');if(!e){e=document.createElement('div');e.className='tt-err';e.setAttribute('role','alert');var row=wrap.querySelector('[data-join]').parentNode;row.parentNode.insertBefore(e,row.nextSibling);}e.textContent=msg;}
   function setJoined(){document.querySelectorAll('.tt-form-wrap').forEach(function(w){w.hidden=true;});document.querySelectorAll('.tt-joined').forEach(function(w){w.hidden=false;});}
   document.querySelectorAll('[data-join]').forEach(function(btn){
     btn.addEventListener('click',function(){
-      var wrap=btn.closest('.tt-form-wrap'), email=wrap.querySelector('input[type=email]'), box=wrap.querySelector('input[type=checkbox]');
+      var wrap=btn.closest('.tt-form-wrap'), email=wrap.querySelector('input[type=email]');
       var v=(email.value||'').trim();
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){showErr(wrap,'Please enter a valid email.');email.focus();return;}
-      if(!box.checked){showErr(wrap,'Tick the box so we can email you.');box.focus();return;}
-      if(!/^[A-Za-z0-9]{6}$/.test(C.KLAVIYO_PUBLIC_KEY)){showErr(wrap,'Signup is not switched on yet.');return;}
+            if(!/^[A-Za-z0-9]{6}$/.test(C.KLAVIYO_PUBLIC_KEY)){showErr(wrap,'Signup is not switched on yet.');return;}
       var form=wrap.querySelector('input[type=email]').id.indexOf('hero')===0?'hero':'offer';
       var eventId='lead_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
-      var props={signup_form:form,signup_page:location.hostname+location.pathname,consent_text:'Yes, email me about Tummy Theory, including the launch. Unsubscribe anytime.',lead_event_id:eventId};
+      var props={signup_form:form,signup_page:location.hostname+location.pathname,consent_text:'By joining, you agree to get emails from Tummy Theory about the launch. Unsubscribe anytime.',consent_method:'button click, statement beside button',lead_event_id:eventId};
       for(var k in utm) props[k]=utm[k];
       btn.disabled=true; btn.textContent='Joining...';
       fetch('https://a.klaviyo.com/client/subscriptions?company_id='+encodeURIComponent(C.KLAVIYO_PUBLIC_KEY),{
         method:'POST',headers:{'content-type':'application/vnd.api+json','revision':'2024-10-15'},
         body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'Waitlist '+form+(utm.utm_source?' / '+utm.utm_source:''),profile:{data:{type:'profile',attributes:{email:v,properties:props,subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}}}}}},relationships:{list:{data:{type:'list',id:C.KLAVIYO_LIST_ID}}}}})
       }).then(function(r){
-        if(!r.ok) throw new Error(r.status);
+        if(!r.ok){return r.text().then(function(t){console.error('Klaviyo signup failed',r.status,t);throw new Error('code '+r.status);});}
         if(window.fbq) fbq('track','Lead',{content_name:'waitlist'},{eventID:eventId});
         setJoined();
-      }).catch(function(){
-        btn.disabled=false; btn.textContent='Join the list'; showErr(wrap,'Something went wrong. Please try again.');
+      }).catch(function(err){
+        btn.disabled=false; btn.textContent='Join the list'; showErr(wrap,'Something went wrong ('+(err&&err.message?err.message:'network')+'). Please try again.');console.error('Signup error',err);
       });
     });
   });

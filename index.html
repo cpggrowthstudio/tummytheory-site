@@ -37,6 +37,59 @@ details summary::-webkit-details-marker{display:none}
 .tt-trust{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
 .tt-trust-item{flex-direction:column;gap:10px}
 }
+
+.hx-m{display:none}
+.hx h1{margin:0;font-weight:800}
+.hx-num{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(76px,10.5vw,156px);line-height:.92;white-space:nowrap;letter-spacing:.005em;text-transform:uppercase}
+.hx-unit{display:block;font-size:clamp(26px,2.6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-top:14px}
+.hx-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:9999px}
+.hx-body{margin:0;max-width:470px;font-size:19px;line-height:29px}
+.hx-photo{position:relative;border-radius:28px;overflow:hidden;min-height:0}
+.hx-photo>img:first-child{width:100%;height:100%;object-fit:cover;object-position:78% 70%}
+.hx-photo .hx-box{position:absolute;left:4%;bottom:5%;width:38%;height:auto}
+.hx-trust{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 32px}
+.hx-trust li{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.hx-trust div{display:flex;flex-direction:column;gap:2px}
+.hx-trust b{font-size:17px;line-height:23px;color:#fff}
+.hx-trust span{font-size:14px;line-height:20px;color:rgba(255,255,255,.74)}
+@media (max-width:820px){
+.hx-trust{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.hx-trust span{display:none}
+.hx-m{display:block!important}.hx-d{display:none}
+.hx-trust svg{width:24px;height:24px}
+.hx-trust b{font-size:15px;line-height:20px}
+}
+
+.hx-mstrip-d{border-top:1px solid rgba(255,255,255,.16);padding-top:16px;margin-top:4px}
+.hb{background:#0E1A44;color:#fff}
+.hb-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:stretch;padding-top:44px;padding-bottom:36px}
+.hb-copy{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.hb .hx-tag{background:#D4F23A;color:#0E1A44}
+.hb .hx-num{color:#D4F23A}
+.hb .hx-unit{color:#fff}
+.hb .hx-body{color:rgba(255,255,255,.86)}
+.hb-photo{min-height:470px;background:#F2F2EF}
+.hb-strip{border-top:1px solid rgba(255,255,255,.16);padding:22px 0 26px}
+@media (max-width:820px){
+.hb-grid{grid-template-columns:1fr;gap:24px;padding-top:24px;padding-bottom:24px}
+.hb-grid{gap:14px;padding-top:16px;padding-bottom:20px}
+.hb-photo{min-height:0;height:172px;order:-1;border-radius:20px}
+.hb-photo>img:first-child{object-position:80% 62%;transform:scale(1.4);transform-origin:80% 18%}
+.hb-photo .hx-box{width:30%;left:5%;bottom:-1%}
+.hb-copy{gap:12px}
+.hb .hx-tag{font-size:12px;line-height:16px;padding:6px 11px}
+.hx-num{font-size:68px}
+.hx-unit{font-size:21px;margin-top:6px}
+.hx-body{font-size:16px;line-height:23px}
+.hb .tt-form-wrap label{font-size:14px!important;line-height:19px!important}
+.hb .tt-form-wrap>div{gap:8px!important}
+.hb .tt-form-wrap input[type=email]{flex:1 1 0!important;min-height:50px!important;padding:0 18px!important}
+.hb .tt-form-wrap [data-join]{min-height:50px!important;padding:0 18px!important;font-size:16px!important}
+.hb .tt-consent{font-size:12.5px!important;line-height:17px!important}
+.hb .tt-consent+div{font-size:12.5px!important;line-height:17px!important}
+.hx-mstrip-d{padding-top:12px!important}
+.hb-strip{padding:18px 0 22px}
+}
 </style>
 
 <style>header a{white-space:nowrap}.tt-err{font-size:14px;line-height:20px;font-weight:700;color:#B3261E;background:#fff;border-radius:8px;padding:6px 10px}
@@ -69,47 +122,26 @@ fbq('init',id);fbq('track','PageView');})();
 </div>
 </header>
 
-<section class="tt-hero">
-<div class="tt-hero-media">
-<img class="tt-hero-photo" src="img/4aeb0cfeffd4f141e37acd8b78f277ca.webp" alt="A happy Bernese mountain dog sits on a pale oak floor in a bright white room">
-<div class="tt-hero-fade" aria-hidden="true"></div>
-<img class="tt-hero-box" src="img/199ec1929a5a6fb8c2c9ca2f9d7e1389.webp" alt="An open Tummy Theory box of long, slim navy sticks with 10 billion live cultures printed inside the lid, and two loose sticks beside it">
-</div>
-<div class="tt-hero-inner" style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box">
-<div style="width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 26px">
-<div aria-hidden="true" style="width: 56px; height: 6px; border-radius: 3px; background: #D4F23A"></div>
-<h1 style="margin: 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 800; font-size: clamp(46px, 5.6vw, 82px); line-height: 1; letter-spacing: -0.035em; color: #0E1A44">Made for big dogs.</h1>
-<p style="margin: 0; max-width: 470px; font-size: 21px; line-height: 32px; color: #0E1A44">Daily probiotic to support healthy digestion. 10 billion live cultures in one stick a day, with liver first.</p>
+<section class="hx hb" aria-label="Tummy Theory waitlist">
+<div class="hb-grid" style="max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box"><div class="hb-copy"><span class="hx-tag">Made for big dogs</span>
+<h1><span class="hx-num">10 billion</span><span class="hx-unit">live cultures in every stick.</span></h1>
+<p class="hx-body">A daily probiotic to support healthy digestion. One stick a day, with real liver as the first ingredient.</p>
 <div class="tt-form-wrap">
 <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 520px">
-<label for="hero-email" style="font-size: 16px; line-height: 22px; font-weight: 700; color: #0E1A44">Email me when the first batch is ready</label>
+<label for="hero-email" style="font-size: 16px; line-height: 22px; font-weight: 700; color: #FFFFFF">Email me when the first batch is ready</label>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<input id="hero-email" type="email" autocomplete="email" placeholder="you@email.com" style="flex: 1 1 240px; min-width: 0; min-height: 56px; padding: 0 24px; background: #FFFFFF; color: #0E1A44; border: 1.5px solid #D9DEE8; border-radius: 9999px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; box-sizing: border-box">
-<button type="button" data-join style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border-radius: 9999px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; box-sizing: border-box; background: #0E1A44; color: #FFFFFF">Join the list</button>
+<input id="hero-email" type="email" autocomplete="email" placeholder="you@email.com" style="flex: 1 1 240px; min-width: 0; min-height: 56px; padding: 0 24px; background: #FFFFFF; color: #0E1A44; border: 1.5px solid transparent; border-radius: 9999px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; box-sizing: border-box">
+<button type="button" data-join style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border-radius: 9999px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; box-sizing: border-box; background: #D4F23A; color: #0E1A44">Join the list</button>
 </div>
-<div class="tt-consent" style="font-size: 14px; line-height: 20px; color: #0E1A44">By joining, you agree to get emails from Tummy Theory about the launch. Unsubscribe anytime.</div>
-<div style="font-size: 14px; line-height: 20px; color: #4B5470">Coming soon. Not yet for sale. No payment now.</div>
+<div class="tt-consent" style="font-size: 14px; line-height: 20px; color: rgba(255,255,255,0.86)">By joining, you agree to get emails from Tummy Theory about the launch. Unsubscribe anytime.</div>
+<div style="font-size: 14px; line-height: 20px; color: rgba(255,255,255,0.7)">Coming soon. Not yet for sale. No payment now.</div>
 </div>
 </div>
 <div class="tt-joined" hidden>
 <div role="status" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 24px; background: #D4F23A; color: #0E1A44; border-radius: 9999px; font-size: 17px; font-weight: 700">You're on the list. Check your email.</div>
 </div>
-</div>
-</div>
-</section>
-
-<section aria-label="Why you can trust it" style="background: #0E1A44">
-<ul class="tt-trust" style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; margin-top: 0; margin-bottom: 0; list-style: none; padding-top: 44px; padding-bottom: 44px">
-<li class="tt-trust-item">
-<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg>
-<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 19px; line-height: 26px; font-weight: 700; color: #FFFFFF">Made in Canada</div><div style="font-size: 16px; line-height: 23px; color: rgba(255,255,255,0.76)">Small batches, made here.</div></div></li><li class="tt-trust-item">
-<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 8c.8-1.6 2.4-1.6 3.2-.6M13 7.4c.9-1.6 2.6-1.4 3.4 0"/></svg>
-<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 19px; line-height: 26px; font-weight: 700; color: #FFFFFF">Liver first</div><div style="font-size: 16px; line-height: 23px; color: rgba(255,255,255,0.76)">So the whole stick gets eaten.</div></div></li><li class="tt-trust-item">
-<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 12.2V4h8.2L21 13.8 13.8 21z"/><circle cx="7.6" cy="8.4" r="1.4"/></svg>
-<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 19px; line-height: 26px; font-weight: 700; color: #FFFFFF">One named strain</div><div style="font-size: 16px; line-height: 23px; color: rgba(255,255,255,0.76)">No blend. Printed on every stick.</div></div></li><li class="tt-trust-item">
-<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 19px; line-height: 26px; font-weight: 700; color: #FFFFFF">One stick a day</div><div style="font-size: 16px; line-height: 23px; color: rgba(255,255,255,0.76)">The same daily stick from 50 lb to 150 lb.</div></div></li>
-</ul>
+<div class="hx-m hx-mstrip-d"><ul class="hx-trust"><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Made in Canada</b><span>Small batches, made here.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 8c.8-1.6 2.4-1.6 3.2-.6M13 7.4c.9-1.6 2.6-1.4 3.4 0"/></svg><div><b>Liver first</b><span>So the whole stick gets eaten.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 12.2V4h8.2L21 13.8 13.8 21z"/><circle cx="7.6" cy="8.4" r="1.4"/></svg><div><b>One named strain</b><span>No blend. Printed on every stick.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>One stick a day</b><span>The same daily stick from 50 lb to 150 lb.</span></div></li></ul></div></div><div class="hx-photo hb-photo"><img src="img/4aeb0cfeffd4f141e37acd8b78f277ca.webp" alt="A happy Bernese mountain dog sits on a pale oak floor in a bright white room"><img class="hx-box" src="img/199ec1929a5a6fb8c2c9ca2f9d7e1389.webp" alt="An open Tummy Theory box of long, slim navy sticks with 10 billion live cultures printed inside the lid, and two loose sticks beside it"></div></div>
+<div style="max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box"><div class="hb-strip hx-d"><ul class="hx-trust"><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Made in Canada</b><span>Small batches, made here.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 8c.8-1.6 2.4-1.6 3.2-.6M13 7.4c.9-1.6 2.6-1.4 3.4 0"/></svg><div><b>Liver first</b><span>So the whole stick gets eaten.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 12.2V4h8.2L21 13.8 13.8 21z"/><circle cx="7.6" cy="8.4" r="1.4"/></svg><div><b>One named strain</b><span>No blend. Printed on every stick.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>One stick a day</b><span>The same daily stick from 50 lb to 150 lb.</span></div></li></ul></div></div>
 </section>
 
 

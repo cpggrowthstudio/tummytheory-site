@@ -173,7 +173,7 @@ fbq('init',id);fbq('track','PageView');})();
 
 <!-- TT SCOOP: scroll animation, start -->
 <style>
-.ttp{--ttp-navy:#0E1A44;--ttp-navy2:#1E2A5A;--ttp-lime:#D4F23A;--ttp-bone:#F1ECDF;position:relative;height:440vh;background:var(--ttp-navy);color:#fff}
+.ttp{--ttp-navy:#0E1A44;--ttp-navy2:#1E2A5A;--ttp-lime:#D4F23A;--ttp-bone:#F1ECDF;position:relative;height:380vh;background:var(--ttp-navy);color:#fff}
 .ttp-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
 .ttp-copy{position:relative;z-index:2;flex:none;max-width:1240px;width:100%;margin:0 auto;box-sizing:border-box;padding:clamp(28px,6vh,72px) max(24px,env(safe-area-inset-left,0px)) 0;min-height:clamp(170px,26vh,250px)}
 .ttp-step{position:absolute;left:max(24px,env(safe-area-inset-left,0px));right:24px;top:clamp(28px,6vh,72px);opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
@@ -202,10 +202,10 @@ fbq('init',id);fbq('track','PageView');})();
 <section class="ttp" id="pour" aria-label="Scoop, sprinkle, serve">
 <div class="ttp-pin">
  <div class="ttp-copy">
-  <div class="ttp-step on" data-s="0"><p class="ttp-k">Step 1</p><h2 class="ttp-h">Scoop.</h2><p class="ttp-p">One scoop a day for dogs 50 lb and up. The scoop is in the tub.</p></div>
+  <div class="ttp-step on" data-s="0"><p class="ttp-k">Step 1</p><h2 class="ttp-h">Scoop.</h2><p class="ttp-p">The scoop is in the tub. One level scoop for dogs 50 lb and up.</p></div>
   <div class="ttp-step" data-s="1"><p class="ttp-k">Step 2</p><h2 class="ttp-h">Sprinkle.</h2><p class="ttp-p">Tip it over their usual food. Liver is the first ingredient, so it gets eaten.</p></div>
-  <div class="ttp-step" data-s="2"><p class="ttp-k">Big dog?</p><h2 class="ttp-h">Still one.</h2><p class="ttp-p">It's packed so one scoop is a full big dog dose. Under 50 lb? Half a scoop.</p></div>
-  <div class="ttp-step" data-s="3"><h2 class="ttp-h"><span class="ttp-num">10 billion</span><span class="ttp-unit">live cultures in every scoop.</span></h2><span class="ttp-plus">Plus <b>2,000 mg</b> green lipped mussel.</span><span class="ttp-fine">One scoop a day for dogs 50 lb and up.</span><a class="ttp-cta" href="#hero-email" data-ttp-join>Join the list</a></div>
+  <div class="ttp-step" data-s="2"><p class="ttp-k">That's it</p><h2 class="ttp-h">One scoop.</h2><p class="ttp-p">It's that concentrated. One scoop is the whole day.</p></div>
+  <div class="ttp-step" data-s="3"><h2 class="ttp-h"><span class="ttp-num">10 billion</span><span class="ttp-unit">live cultures in one scoop.</span></h2><span class="ttp-plus">Plus <b>2,000 mg</b> green lipped mussel. Liver first.</span><span class="ttp-fine">One scoop a day for dogs 50 lb and up. Half a scoop for 20 to 49 lb.</span><a class="ttp-cta" href="#hero-email" data-ttp-join>Join the list</a></div>
  </div>
  <div class="ttp-stage">
  <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -301,23 +301,16 @@ fbq('init',id);fbq('track','PageView');})();
  var K=[
   [0,   686,300,  0,0],
   [.10, 686,300,  0,0],
-  [.16, 686,408, 12,0],   // dip into the tub
-  [.18, 686,408, 12,1],
-  [.24, 686,290,  0,1],   // lift, heaped
-  [.30, 592,630,  0,1],   // over the bowl
-  [.44, 592,630,-118,0],  // tip slowly, powder pours
-  [.48, 592,630,-118,0],
-  [.54, 686,300,  0,0],   // back to the tub
-  [.58, 686,408, 12,0],
-  [.60, 686,408, 12,1],
-  [.64, 686,290,  0,1],
-  [.68, 592,630,  0,1],
-  [.80, 592,630,-118,0],
-  [.83, 592,630,-118,0],
-  [.88, 686,290,  0,0],
-  [.92, 686,384, 12,0]    // back in the tub
+  [.17, 686,408, 12,0],   // dip into the tub
+  [.19, 686,408, 12,1],
+  [.26, 686,290,  0,1],   // lift, heaped
+  [.34, 592,630,  0,1],   // over the bowl
+  [.66, 592,630,-118,0],  // tip slowly, powder pours
+  [.71, 592,630,-118,0],
+  [.79, 686,290,  0,0],
+  [.84, 686,384, 12,0]    // back in the tub
  ];
- var POURS=[[.31,.46],[.69,.82]];
+ var POURS=[[.36,.70]];
  function pose(p){
   for(var i=1;i<K.length;i++){if(p<=K[i][0]){var a=K[i-1],b=K[i],t=ease(seg(p,a[0],b[0]));
    var r=lerp(a[3],b[3],t),h=b[4]<a[4]?a[4]*(1-seg(-r,45,112)):(b[4]>a[4]?(t>.5?1:0):a[4]);
@@ -329,7 +322,7 @@ fbq('init',id);fbq('track','PageView');})();
  var seed=11;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
  var N=1600,P=[];
  for(var i=0;i<N;i++){
-  var w=POURS[i%2],lime=rnd()<.07;
+  var w=POURS[0],lime=rnd()<.07;
   var t0=w[0]+(w[1]-w[0]-.03)*Math.pow(rnd(),1.1);
   var g=(rnd()+rnd()+rnd()-1.5)/1.5;
   var L=lip(pose(t0));
@@ -355,7 +348,7 @@ fbq('init',id);fbq('track','PageView');})();
   lid.setAttribute('transform','translate('+(lo*96).toFixed(1)+' '+(-Math.sin(lo*Math.PI)*90+lo*150).toFixed(1)+') rotate('+(lo*78).toFixed(1)+' 776 392)');
   // scoop
   var o=pose(p),wob=0;
-  for(var k=0;k<2;k++){var pr=seg(p,POURS[k][0],POURS[k][1]);if(pr>0&&pr<1)wob=Math.sin(pr*50)*2.5;}
+  for(var k=0;k<POURS.length;k++){var pr=seg(p,POURS[k][0],POURS[k][1]);if(pr>0&&pr<1)wob=Math.sin(pr*50)*2.5;}
   var behind=Math.abs(o.x-686)<6&&o.y>330,tub=$('ttpTub');
   if(behind!==scoop._b){scoop._b=behind;if(behind)svg.insertBefore(scoop,tub);else svg.appendChild(scoop);}
   scoop.setAttribute('transform','translate('+o.x.toFixed(1)+' '+o.y.toFixed(1)+') rotate('+(o.r+wob).toFixed(2)+')');
@@ -367,7 +360,7 @@ fbq('init',id);fbq('track','PageView');})();
   var lx=cl((L.x-dogX)/400,-1,1),ly=cl((L.y-dogY)/400,-1,1);
   eyes.setAttribute('transform','translate('+(-lx*9).toFixed(1)+' '+(ly*9).toFixed(1)+')');
   var excite=seg(p,.04,.16),done=seg(p,.84,.9);
-  var pouring=Math.max(seg(p,.28,.32)*(1-seg(p,.48,.52)),seg(p,.66,.7)*(1-seg(p,.82,.86)));
+  var pouring=seg(p,.32,.36)*(1-seg(p,.70,.74));
   head.setAttribute('transform','rotate('+(-(excite*4+pouring*3)).toFixed(2)+' 300 500) translate(0 '+(-(p>.84?Math.abs(Math.sin((p-.84)*70))*10*(1-seg(p,.96,1)):0)).toFixed(1)+')');
   brows.setAttribute('transform','translate(0 '+(-excite*8).toFixed(1)+')');
   ear.setAttribute('transform','rotate('+(Math.sin(p*90)*3*excite).toFixed(2)+' 400 168)');
@@ -376,11 +369,11 @@ fbq('init',id);fbq('track','PageView');})();
   wig.style.opacity=cl(excite*.9*(1-done)+lk,0,1).toFixed(2);
   wig.setAttribute('transform','translate(0 '+(Math.sin(p*120)*4).toFixed(1)+')');
   // pile grows with each pour
-  var landed=.5*seg(p,POURS[0][0]+.04,POURS[0][1]+.02)+.5*seg(p,POURS[1][0]+.04,POURS[1][1]+.02);
+  var landed=seg(p,POURS[0][0]+.03,POURS[0][1]+.02);
   pile.setAttribute('rx',(landed*96).toFixed(1));pile.setAttribute('ry',(landed*17).toFixed(1));pile.setAttribute('cy',(846-landed*7).toFixed(1));
   pileHi.setAttribute('rx',(landed*50).toFixed(1));pileHi.setAttribute('ry',(landed*8).toFixed(1));pileHi.setAttribute('cy',(839-landed*9).toFixed(1));
   // copy
-  var s=p<.27?0:p<.5?1:p<.86?2:3;
+  var s=p<.3?0:p<.6?1:p<.82?2:3;
   for(var k=0;k<steps.length;k++)steps[k].classList.toggle('on',k===s);
   bar.style.transform='scaleX('+p.toFixed(4)+')';
   // powder

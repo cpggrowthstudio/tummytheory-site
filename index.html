@@ -111,6 +111,15 @@ details summary::-webkit-details-marker{display:none}
 
 <style>header a{white-space:nowrap}.tt-err{overflow-wrap:anywhere;max-width:100%;box-sizing:border-box;font-size:14px;line-height:20px;font-weight:700;color:#B3261E;background:#fff;border-radius:8px;padding:6px 10px}
 #offer .tt-err{color:#B3261E}</style>
+<style>.tt-qs{margin-top:20px;max-width:560px;display:flex;flex-direction:column;gap:16px;color:#FFFFFF}
+.tt-qhead{font-size:15px;line-height:21px;color:rgba(255,255,255,0.86)}
+.tt-qlabel{font-size:16px;line-height:22px;font-weight:700;margin-bottom:8px}
+.tt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tt-chip{min-height:44px;padding:0 18px;border-radius:9999px;border:1.5px solid rgba(255,255,255,0.55);background:transparent;color:#FFFFFF;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:15px;font-weight:600;cursor:pointer}
+.tt-chip:hover{border-color:#D4F23A}
+.tt-chip:focus-visible{outline:2px solid #D4F23A;outline-offset:2px}
+.tt-chip[aria-pressed=true]{background:#D4F23A;border-color:#D4F23A;color:#0E1A44}
+.tt-qthanks{font-size:16px;font-weight:700;color:#D4F23A}</style>
 <!-- SETUP: paste your three IDs here. Nothing else needs editing. -->
 <script>
 window.TT_CONFIG = {
@@ -156,6 +165,7 @@ fbq('init',id);fbq('track','PageView');})();
 </div>
 <div class="tt-joined" hidden>
 <div role="status" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 24px; background: #D4F23A; color: #0E1A44; border-radius: 9999px; font-size: 17px; font-weight: 700">You're on the list. Check your email.</div>
+<div class="tt-qs"><div class="tt-qhead">Optional: 3 quick taps so we can make it right for your dog.</div><div class="tt-qrow" role="group" aria-label="How big is your dog?"><div class="tt-qlabel">How big is your dog?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="dog_size" data-a="under_50" aria-pressed="false">Under 50 lb</button><button type="button" class="tt-chip" data-q="dog_size" data-a="50_89" aria-pressed="false">50 to 89 lb</button><button type="button" class="tt-chip" data-q="dog_size" data-a="90_plus" aria-pressed="false">90 lb plus</button><button type="button" class="tt-chip" data-q="dog_size" data-a="two_plus" aria-pressed="false">More than one dog</button></div></div><div class="tt-qrow" role="group" aria-label="What do they get for their gut now?"><div class="tt-qlabel">What do they get for their gut now?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="current_product" data-a="nothing" aria-pressed="false">Nothing yet</button><button type="button" class="tt-chip" data-q="current_product" data-a="chew" aria-pressed="false">A chew</button><button type="button" class="tt-chip" data-q="current_product" data-a="powder" aria-pressed="false">A powder or sachet</button><button type="button" class="tt-chip" data-q="current_product" data-a="other" aria-pressed="false">Something else</button></div></div><div class="tt-qrow" role="group" aria-label="What matters most to you?"><div class="tt-qlabel">What matters most to you?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="top_reason" data-a="dose" aria-pressed="false">A real dose</button><button type="button" class="tt-chip" data-q="top_reason" data-a="ingredients" aria-pressed="false">Simple ingredients</button><button type="button" class="tt-chip" data-q="top_reason" data-a="taste" aria-pressed="false">They actually eat it</button><button type="button" class="tt-chip" data-q="top_reason" data-a="price" aria-pressed="false">Price</button></div></div><div class="tt-qthanks" role="status" hidden>Thank you. That helps a lot.</div></div>
 </div>
 <div class="hx-m hx-mstrip-d"><ul class="hx-trust"><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Made in Canada</b><span>Small batches, made here.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 8c.8-1.6 2.4-1.6 3.2-.6M13 7.4c.9-1.6 2.6-1.4 3.4 0"/></svg><div><b>Liver first</b><span>So the whole stick gets eaten.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 12.2V4h8.2L21 13.8 13.8 21z"/><circle cx="7.6" cy="8.4" r="1.4"/></svg><div><b>One named strain</b><span>No blend. Printed on every stick.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>One stick a day</b><span>The same daily stick from 50 lb to 150 lb.</span></div></li></ul></div></div><div class="hx-photo hb-photo"><img src="img/4aeb0cfeffd4f141e37acd8b78f277ca.webp" width="1536" height="672" fetchpriority="high" alt="A happy Bernese mountain dog sits on a pale oak floor in a bright white room"><img class="hx-box" src="img/199ec1929a5a6fb8c2c9ca2f9d7e1389.webp" width="1300" height="1098" alt="An open Tummy Theory box of long, slim navy sticks with 10 billion live cultures printed inside the lid, and two loose sticks beside it"></div></div>
 <div style="max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box"><div class="hb-strip hx-d"><ul class="hx-trust"><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Made in Canada</b><span>Small batches, made here.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 8c.8-1.6 2.4-1.6 3.2-.6M13 7.4c.9-1.6 2.6-1.4 3.4 0"/></svg><div><b>Liver first</b><span>So the whole stick gets eaten.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 12.2V4h8.2L21 13.8 13.8 21z"/><circle cx="7.6" cy="8.4" r="1.4"/></svg><div><b>One named strain</b><span>No blend. Printed on every stick.</span></div></li><li><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4F23A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>One stick a day</b><span>The same daily stick from 50 lb to 150 lb.</span></div></li></ul></div></div>
@@ -279,6 +289,7 @@ fbq('init',id);fbq('track','PageView');})();
 </div>
 <div class="tt-joined" hidden>
 <div role="status" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 24px; background: #D4F23A; color: #0E1A44; border-radius: 9999px; font-size: 17px; font-weight: 700">You're on the list. Check your email.</div>
+<div class="tt-qs"><div class="tt-qhead">Optional: 3 quick taps so we can make it right for your dog.</div><div class="tt-qrow" role="group" aria-label="How big is your dog?"><div class="tt-qlabel">How big is your dog?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="dog_size" data-a="under_50" aria-pressed="false">Under 50 lb</button><button type="button" class="tt-chip" data-q="dog_size" data-a="50_89" aria-pressed="false">50 to 89 lb</button><button type="button" class="tt-chip" data-q="dog_size" data-a="90_plus" aria-pressed="false">90 lb plus</button><button type="button" class="tt-chip" data-q="dog_size" data-a="two_plus" aria-pressed="false">More than one dog</button></div></div><div class="tt-qrow" role="group" aria-label="What do they get for their gut now?"><div class="tt-qlabel">What do they get for their gut now?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="current_product" data-a="nothing" aria-pressed="false">Nothing yet</button><button type="button" class="tt-chip" data-q="current_product" data-a="chew" aria-pressed="false">A chew</button><button type="button" class="tt-chip" data-q="current_product" data-a="powder" aria-pressed="false">A powder or sachet</button><button type="button" class="tt-chip" data-q="current_product" data-a="other" aria-pressed="false">Something else</button></div></div><div class="tt-qrow" role="group" aria-label="What matters most to you?"><div class="tt-qlabel">What matters most to you?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="top_reason" data-a="dose" aria-pressed="false">A real dose</button><button type="button" class="tt-chip" data-q="top_reason" data-a="ingredients" aria-pressed="false">Simple ingredients</button><button type="button" class="tt-chip" data-q="top_reason" data-a="taste" aria-pressed="false">They actually eat it</button><button type="button" class="tt-chip" data-q="top_reason" data-a="price" aria-pressed="false">Price</button></div></div><div class="tt-qthanks" role="status" hidden>Thank you. That helps a lot.</div></div>
 </div>
 </div>
 <div style="flex: 1 1 460px; min-width: 0; max-width: 560px; border-radius: 32px; overflow: hidden; aspect-ratio: 800 / 820; background: #EDF0F5">
@@ -335,7 +346,7 @@ fbq('init',id);fbq('track','PageView');})();
 
 <script>
 (function(){
-  var C=window.TT_CONFIG;
+  var C=window.TT_CONFIG, joinedEmail='', answers={};
   var q=new URLSearchParams(location.search), utm={};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
     var v=q.get(k); try{ if(v){sessionStorage.setItem(k,v);} else {v=sessionStorage.getItem(k);} }catch(e){}
@@ -360,10 +371,28 @@ fbq('init',id);fbq('track','PageView');})();
       }).then(function(r){
         if(!r.ok){return r.text().then(function(t){console.error('Klaviyo signup failed',r.status,t);var d='';try{var e=JSON.parse(t).errors[0];d=(e.detail||e.title||'')+(e.source&&e.source.pointer?' at '+e.source.pointer:'');}catch(x){}throw new Error('code '+r.status+(d?': '+d.slice(0,160):''));});}
         if(window.fbq) fbq('track','Lead',{content_name:'waitlist'},{eventID:eventId});
-        setJoined();
+        joinedEmail=v; setJoined();
       }).catch(function(err){
         btn.disabled=false; btn.textContent='Join the list'; showErr(wrap,'Something went wrong ('+(err&&err.message?err.message:'network')+'). Please try again.');console.error('Signup error',err);
       });
+    });
+  });
+  function sendAnswers(){
+    if(!joinedEmail) return;
+    var props={}; for(var k in answers) props['waitlist_'+k]=answers[k];
+    fetch('https://a.klaviyo.com/client/events?company_id='+encodeURIComponent(C.KLAVIYO_PUBLIC_KEY),{
+      method:'POST',headers:{'content-type':'application/vnd.api+json','revision':'2024-10-15'},
+      body:JSON.stringify({data:{type:'event',attributes:{properties:props,metric:{data:{type:'metric',attributes:{name:'Waitlist questions'}}},profile:{data:{type:'profile',attributes:{email:joinedEmail,properties:props}}}}}})
+    }).catch(function(err){console.error('Questions save error',err);});
+  }
+  var qTimer;
+  document.querySelectorAll('.tt-chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      var name=chip.getAttribute('data-q'), val=chip.getAttribute('data-a');
+      answers[name]=val;
+      document.querySelectorAll('.tt-chip[data-q="'+name+'"]').forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-a')===val?'true':'false');});
+      if(Object.keys(answers).length===3) document.querySelectorAll('.tt-qthanks').forEach(function(t){t.hidden=false;});
+      clearTimeout(qTimer); qTimer=setTimeout(sendAnswers,800);
     });
   });
   document.querySelectorAll('.tt-form-wrap input[type=email]').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();i.closest('.tt-form-wrap').querySelector('[data-join]').click();}});});

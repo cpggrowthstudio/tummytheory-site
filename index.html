@@ -130,6 +130,13 @@ details summary::-webkit-details-marker{display:none}
 .tt-ben li>div>span{font-size:15px;line-height:22px;color:rgba(255,255,255,.78)}
 @media (max-width:860px){.tt-ben{grid-template-columns:1fr;gap:12px}.tt-ben li{padding:16px 18px;border-radius:20px;gap:14px}.tt-ben .tt-ben-i{width:50px;height:50px}.tt-ben .tt-ben-i svg{width:26px;height:26px}.tt-ben b{font-size:18px;line-height:24px}.tt-ben li>div>span{font-size:14px;line-height:20px}}
 </style>
+<style>
+.hb-photo.tt-tubstage{height:560px;min-height:0!important;align-self:center;background:radial-gradient(60% 55% at 50% 42%,#24357A 0%,#14214F 55%,#0E1A44 100%);display:flex;align-items:flex-end;justify-content:center;border:1px solid rgba(255,255,255,.08)}
+.hb-photo.tt-tubstage:after{content:"";position:absolute;left:22%;right:22%;bottom:7%;height:7%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:0}
+.hb-photo.tt-tubstage:before{content:"";position:absolute;left:50%;top:46%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(212,242,58,.16),transparent 70%);z-index:0}
+.hx-photo.tt-tubstage>img.tt-tub{position:relative;z-index:1;width:auto!important;height:80%!important;max-width:70%;object-fit:contain!important;margin-bottom:8%;transform:none!important;-webkit-mask-image:radial-gradient(75% 85% at 50% 50%,#000 88%,transparent 100%);mask-image:radial-gradient(75% 85% at 50% 50%,#000 88%,transparent 100%)}
+@media (max-width:860px){.hb-photo.tt-tubstage{height:300px}}
+</style>
 <!-- SETUP: paste your three IDs here. Nothing else needs editing. -->
 <script>
 window.TT_CONFIG = {
@@ -177,7 +184,7 @@ fbq('init',id);fbq('track','PageView');})();
 <div role="status" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 24px; background: #D4F23A; color: #0E1A44; border-radius: 9999px; font-size: 17px; font-weight: 700">You're on the list. Check your email.</div>
 <div class="tt-qs"><div class="tt-qhead">Optional: 3 quick taps so we can make it right for your dog.</div><div class="tt-qrow" role="group" aria-label="How big is your dog?"><div class="tt-qlabel">How big is your dog?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="dog_size" data-a="under_50" aria-pressed="false">Under 50 lb</button><button type="button" class="tt-chip" data-q="dog_size" data-a="50_89" aria-pressed="false">50 to 89 lb</button><button type="button" class="tt-chip" data-q="dog_size" data-a="90_plus" aria-pressed="false">90 lb plus</button><button type="button" class="tt-chip" data-q="dog_size" data-a="two_plus" aria-pressed="false">More than one dog</button></div></div><div class="tt-qrow" role="group" aria-label="What do they get now for gut or joints?"><div class="tt-qlabel">What do they get now for gut or joints?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="current_product" data-a="nothing" aria-pressed="false">Nothing yet</button><button type="button" class="tt-chip" data-q="current_product" data-a="joint_chew" aria-pressed="false">A joint chew</button><button type="button" class="tt-chip" data-q="current_product" data-a="probiotic" aria-pressed="false">A probiotic</button><button type="button" class="tt-chip" data-q="current_product" data-a="both" aria-pressed="false">Both</button></div></div><div class="tt-qrow" role="group" aria-label="What matters most to you?"><div class="tt-qlabel">What matters most to you?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="top_reason" data-a="dose" aria-pressed="false">A real dose</button><button type="button" class="tt-chip" data-q="top_reason" data-a="ingredients" aria-pressed="false">Simple ingredients</button><button type="button" class="tt-chip" data-q="top_reason" data-a="taste" aria-pressed="false">They actually eat it</button><button type="button" class="tt-chip" data-q="top_reason" data-a="price" aria-pressed="false">Price</button></div></div><div class="tt-qthanks" role="status" hidden>Thank you. That helps a lot.</div></div>
 </div>
-<div class="hx-m hx-mstrip-d"><ul class="tt-ben" aria-label="Benefits"><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="9" rx="4.2" ry="3" transform="rotate(-30 9 9)"/><ellipse cx="16" cy="16.5" rx="4.2" ry="3" transform="rotate(-30 16 16.5)"/><circle cx="17.5" cy="6.5" r="1.6"/><circle cx="6.5" cy="17.5" r="1.6"/></svg></span><div><b>Healthy digestion</b><span>10 billion live cultures in every scoop to support a healthy gut.</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg></span><div><b>Healthy joints</b><span>2,000 mg of green lipped mussel to support healthy joints.</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 7 0 0 1-18 0Z"/><path d="M8 8.5c.8-1.5 2.4-1.5 3.2-.4M13 8c.8-1.5 2.5-1.4 3.2 0"/><path d="M9 21h6"/></svg></span><div><b>Eaten every day</b><span>Made with real liver, so it tastes like a treat.</span></div></li></ul></div></div><div class="hx-photo hb-photo"><img src="img/4aeb0cfeffd4f141e37acd8b78f277ca.webp" width="1536" height="672" fetchpriority="high" alt="A happy Bernese mountain dog sits on a pale oak floor in a bright white room"></div></div>
+<div class="hx-m hx-mstrip-d"><ul class="tt-ben" aria-label="Benefits"><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="9" rx="4.2" ry="3" transform="rotate(-30 9 9)"/><ellipse cx="16" cy="16.5" rx="4.2" ry="3" transform="rotate(-30 16 16.5)"/><circle cx="17.5" cy="6.5" r="1.6"/><circle cx="6.5" cy="17.5" r="1.6"/></svg></span><div><b>Healthy digestion</b><span>10 billion live cultures in every scoop to support a healthy gut.</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg></span><div><b>Healthy joints</b><span>2,000 mg of green lipped mussel to support healthy joints.</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 7 0 0 1-18 0Z"/><path d="M8 8.5c.8-1.5 2.4-1.5 3.2-.4M13 8c.8-1.5 2.5-1.4 3.2 0"/><path d="M9 21h6"/></svg></span><div><b>Eaten every day</b><span>Made with real liver, so it tastes like a treat.</span></div></li></ul></div></div><div class="hx-photo hb-photo tt-tubstage"><img class="tt-tub" src="img/tub-hero.webp" width="760" height="1282" fetchpriority="high" alt="A navy Tummy Theory tub with a lime lid"></div></div>
 <div style="max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box"><div class="hb-strip hx-d"><ul class="tt-ben" aria-label="Benefits"><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="9" rx="4.2" ry="3" transform="rotate(-30 9 9)"/><ellipse cx="16" cy="16.5" rx="4.2" ry="3" transform="rotate(-30 16 16.5)"/><circle cx="17.5" cy="6.5" r="1.6"/><circle cx="6.5" cy="17.5" r="1.6"/></svg></span><div><b>Healthy digestion</b><span>10 billion live cultures in every scoop to support a healthy gut.</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg></span><div><b>Healthy joints</b><span>2,000 mg of green lipped mussel to support healthy joints.</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 7 0 0 1-18 0Z"/><path d="M8 8.5c.8-1.5 2.4-1.5 3.2-.4M13 8c.8-1.5 2.5-1.4 3.2 0"/><path d="M9 21h6"/></svg></span><div><b>Eaten every day</b><span>Made with real liver, so it tastes like a treat.</span></div></li></ul></div></div>
 </section>
 
@@ -186,7 +193,7 @@ fbq('init',id);fbq('track','PageView');})();
 .tpp{position:relative;height:300vh;background:#0E1A44}
 .tpp-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0E1A44}
 .tpp-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 55% at var(--gx,60%) var(--gy,45%),rgba(70,96,190,.28),rgba(14,26,68,0) 70%)}
-.tpp img{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity;user-select:none;pointer-events:none;-webkit-user-drag:none}
+.tpp-floor,.tpp-shadow,.tpp-haze{position:absolute;pointer-events:none}.tpp-floor,.tpp-haze{inset:0}.tpp-shadow{left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(2,5,20,.75),rgba(2,5,20,.35) 55%,rgba(2,5,20,0));filter:blur(4px)}.tpp-haze{background:linear-gradient(90deg,rgba(14,26,68,.30),rgba(14,26,68,0) 42%)}#tppDog{filter:blur(.7px) brightness(.9) saturate(.94)}.tpp img{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity;user-select:none;pointer-events:none;-webkit-user-drag:none}
 .tpp canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tpp-grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .tpp-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(5,10,32,.55))}
@@ -197,9 +204,13 @@ fbq('init',id);fbq('track','PageView');})();
 <section class="tpp" id="pour" aria-label="A scoop of Tummy Theory powder pouring onto a big dog's food">
  <div class="tpp-pin">
   <div class="tpp-glow"></div>
+  <div class="tpp-floor" id="tppFloor"></div>
   <img id="tppDog" src="img/pour-dog.webp" width="614" height="700" alt="" loading="lazy" decoding="async">
+  <div class="tpp-haze"></div>
+  <div class="tpp-shadow" id="tppShadow"></div>
   <img id="tppBowl" src="img/pour-bowl.webp" width="765" height="526" alt="" loading="lazy" decoding="async">
   <canvas id="tppBack"></canvas>
+  <img id="tppScoopE" src="img/pour-scoop-empty.webp" width="672" height="467" alt="" loading="lazy" decoding="async">
   <img id="tppScoop" src="img/pour-scoop.webp" width="672" height="467" alt="" loading="lazy" decoding="async">
   <canvas id="tppFront"></canvas>
   <div class="tpp-vig"></div>
@@ -211,7 +222,7 @@ fbq('init',id);fbq('track','PageView');})();
 (function(){
  var sec=document.getElementById('pour');if(!sec)return;
  var pin=sec.firstElementChild,$=function(i){return document.getElementById(i)};
- var dog=$('tppDog'),bowl=$('tppBowl'),scoop=$('tppScoop'),cb=$('tppBack'),cf=$('tppFront'),cue=$('tppCue'),glow=pin.querySelector('.tpp-glow');
+ var dog=$('tppDog'),bowl=$('tppBowl'),scoop=$('tppScoop'),cb=$('tppBack'),cf=$('tppFront'),cue=$('tppCue'),scoopE=$('tppScoopE'),floor=$('tppFloor'),shadow=$('tppShadow'),glow=pin.querySelector('.tpp-glow');
  var xb=cb.getContext('2d'),xf=cf.getContext('2d');
  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  function cl(v,a,b){return v<a?a:v>b?b:v}
@@ -236,7 +247,7 @@ fbq('init',id);fbq('track','PageView');})();
   }
   L.sh=L.sw*SC.h/SC.w;L.bh=L.bw*BW.h/BW.w;if(L.btop<0)L.btop=H-L.bh-H*.04;L.dw=L.dh*DG.w/DG.h;
   L.sx=L.bx-(SC.lip[0]-.5)*L.sw;L.sy=Math.max(L.sy,L.sh*.55);
-  K=Math.max(W,H)/1400;bowl.style.filter='drop-shadow(0 '+(L.bh*.06).toFixed(0)+'px '+(L.bh*.08).toFixed(0)+'px rgba(2,6,24,.6))';seed=7;build();last=-1;
+  K=Math.max(W,H)/1400;var hz=L.btop+L.bh*.80;floor.style.background='linear-gradient(to bottom,rgba(60,84,170,0) '+(hz-H*.12).toFixed(0)+'px,rgba(60,84,170,.16) '+hz.toFixed(0)+'px,rgba(3,7,28,.55) 100%)';bowl.style.filter='drop-shadow(0 '+(L.bh*.06).toFixed(0)+'px '+(L.bh*.08).toFixed(0)+'px rgba(2,6,24,.6))';seed=7;build();last=-1;
  }
  function scoopPose(p){
   var t=ez(seg(p,.04,.26)),out=ez(seg(p,.83,.93));
@@ -294,7 +305,8 @@ fbq('init',id);fbq('track','PageView');})();
   var R=rim(),s=scoopPose(p),lean=ez(seg(p,.3,.9));
   place(dog,L.dleft+L.dw/2+lean*L.dw*.03,H-L.dh/2+L.dh*.02,L.dw,L.dh,-lean*2,1,1+lean*.03);
   place(bowl,L.bx,L.btop+L.bh/2,L.bw,L.bh,0,1);
-  place(scoop,s.x,s.y,L.sw,L.sh,s.r,s.o);
+  place(scoopE,s.x,s.y,L.sw,L.sh,s.r,s.o);place(scoop,s.x,s.y,L.sw,L.sh,s.r,s.o);var dr=ez(seg(p,POUR[0]+.03,POUR[1])),mx=lerp(118,30,dr),mk='linear-gradient(45deg,#000 '+mx.toFixed(1)+'%,rgba(0,0,0,0) '+(mx+9).toFixed(1)+'%)';scoop.style.webkitMaskImage=scoop.style.maskImage=mk;
+  place(shadow,L.bx,L.btop+L.bh*.93,L.bw*1.12,L.bh*.26,0,1);
   glow.style.setProperty('--gx',(100*L.bx/W).toFixed(1)+'%');glow.style.setProperty('--gy',(100*(L.sy+R.cy)/2/H).toFixed(1)+'%');
   cue.style.opacity=1-seg(p,.01,.06);
   xb.setTransform(dpr,0,0,dpr,0,0);xb.clearRect(0,0,W,H);xf.setTransform(dpr,0,0,dpr,0,0);xf.clearRect(0,0,W,H);
@@ -327,7 +339,7 @@ fbq('init',id);fbq('track','PageView');})();
  var last=-1,ticking=false,vis=false,ready=false;
  function tick(){ticking=false;if(!ready)return;var p=progress();if(Math.abs(p-last)<1e-5)return;last=p;render(p)}
  function req(){if(!ticking){ticking=true;requestAnimationFrame(tick)}}
- function start(){if(ready)return;ready=true;[dog,bowl,scoop].forEach(function(i){i.loading='eager'});
+ function start(){if(ready)return;ready=true;[dog,bowl,scoop,scoopE].forEach(function(i){i.loading='eager'});
   STR=img(base+'pour-stream.webp');MND=img(base+'pour-mound.webp');STR.onload=MND.onload=function(){last=-1;req()};layout();req()}
  if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){start();req()}},{rootMargin:'600px 0px'}).observe(sec)}else{vis=true;start()}
  window.addEventListener('scroll',function(){if(vis)req()},{passive:true});

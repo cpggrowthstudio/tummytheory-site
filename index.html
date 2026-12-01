@@ -25,7 +25,6 @@
 <meta name="theme-color" content="#0E1A44">
 <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" as="image" href="img/4aeb0cfeffd4f141e37acd8b78f277ca.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tummytheory.com/#org", "name": "Tummy Theory", "url": "https://tummytheory.com/", "logo": "https://tummytheory.com/img/apple-touch-icon.png", "description": "Tummy Theory makes a daily gut and joint powder for big dogs, made in small batches in Canada.", "foundingLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressRegion": "ON", "addressCountry": "CA"}}, "sameAs": ["https://www.instagram.com/tummytheoryco/", "https://www.tiktok.com/@tummytheoryco", "https://www.facebook.com/tummytheoryco"]}, {"@type": "WebSite", "@id": "https://tummytheory.com/#site", "url": "https://tummytheory.com/", "name": "Tummy Theory", "inLanguage": "en-CA", "publisher": {"@id": "https://tummytheory.com/#org"}}, {"@type": "WebPage", "@id": "https://tummytheory.com/#page", "url": "https://tummytheory.com/", "name": "Tummy Theory | Daily Gut and Joint Powder for Big Dogs", "description": "A daily gut and joint powder for big dogs. One scoop a day: 10 billion live cultures and 2,000 mg green lipped mussel, with real liver first. Made in Canada. Join the waitlist for the first batch.", "isPartOf": {"@id": "https://tummytheory.com/#site"}, "primaryImageOfPage": "https://tummytheory.com/img/og-tummy-theory.jpg", "inLanguage": "en-CA"}, {"@type": "Product", "@id": "https://tummytheory.com/#product", "name": "Tummy Theory Daily Gut and Joint for Big Dogs", "brand": {"@id": "https://tummytheory.com/#org"}, "category": "Dog probiotic supplement", "image": ["https://tummytheory.com/img/og-tummy-theory.jpg", "https://tummytheory.com/img/199ec1929a5a6fb8c2c9ca2f9d7e1389.webp"], "description": "A daily gut and joint powder for big dogs, one scoop a day. Each scoop has 2,000 mg of green lipped mussel to support healthy joints and 10 billion live cultures of one named strain, Enterococcus faecium, to support healthy digestion, plus FOS fibre and glucosamine. Liver is the first ingredient. Sprinkle it on food. Made in small batches in Canada. Coming soon, not yet for sale.", "countryOfOrigin": "CA", "audience": {"@type": "PeopleAudience", "audienceType": "Owners of big dogs, about 50 lb to 150 lb"}}, {"@type": "FAQPage", "@id": "https://tummytheory.com/#faq", "mainEntity": [{"@type": "Question", "name": "When does it ship?", "acceptedAnswer": {"@type": "Answer", "text": "Early 2027. We'll email you when it's ready."}}, {"@type": "Question", "name": "Is it a powder or a chew?", "acceptedAnswer": {"@type": "Answer", "text": "A powder in a tub. One scoop a day on their food. 20 to 49 lb? Half a scoop."}}, {"@type": "Question", "name": "What do I get for joining?", "acceptedAnswer": {"@type": "Answer", "text": "First pick of the first batch. The first 500 get their dog's name on the tub. No payment now."}}, {"@type": "Question", "name": "How does my dog's name get on the tub?", "acceptedAnswer": {"@type": "Answer", "text": "You add it when you order. Each one is labelled by hand."}}, {"@type": "Question", "name": "What's in it?", "acceptedAnswer": {"@type": "Answer", "text": "Liver, green lipped mussel, FOS fibre, glucosamine and one probiotic (Enterococcus faecium). Liver is first, so it gets eaten."}}, {"@type": "Question", "name": "Why big dogs?", "acceptedAnswer": {"@type": "Answer", "text": "A big dog has more gut and more joint to look after, so one scoop is a full big dog dose: 10 billion live cultures and 2,000 mg green lipped mussel."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -244,6 +243,18 @@ html,body{overflow-x:clip}
 .tt-nametag b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1}
 .tt-nametag span{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .tt-nametag small{font-size:13px;font-weight:600}
+.tt-railsec{padding:96px 0 110px;overflow:hidden}
+.tt-rail-head{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:18px}
+.tt-rail-h{margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(46px,5.8vw,86px);line-height:.96;text-transform:uppercase;color:#fff}
+.tt-rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:48px max(24px,calc((100vw - 1240px)/2 + 24px)) 30px;scrollbar-width:none}
+.tt-rail::-webkit-scrollbar{display:none}
+.tt-card{flex:none;margin:0;width:clamp(260px,30vw,380px);scroll-snap-align:center;position:relative;transform:rotate(var(--r));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.tt-card:hover{transform:rotate(0) translateY(-8px)}
+.tt-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;border:4px solid #F6F1E6;box-shadow:12px 12px 0 #D4F23A}
+.tt-card figcaption{position:absolute;left:-10px;bottom:22px;display:flex;flex-direction:column;gap:2px;padding:12px 18px;background:#D4F23A;color:#0E1A44;border:3px solid #0E1A44;border-radius:16px;font-size:13px;font-weight:700;transform:rotate(-4deg);box-shadow:5px 5px 0 #0E1A44}
+.tt-card figcaption b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:.01em}
+.tt-drift{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+@media (prefers-reduced-motion:reduce){.tt-drift{display:none}}
 </style>
 </head>
 <body>
@@ -284,29 +295,60 @@ html,body{overflow-x:clip}
 <div class="tt-marquee" aria-hidden="true"><div class="tt-marquee-track"><span>Gut + joint</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>10 billion live cultures</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>2,000 mg green lipped mussel</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>One scoop a day</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Real liver</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Made for big dogs</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Made in Canada</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Gut + joint</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>10 billion live cultures</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>2,000 mg green lipped mussel</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>One scoop a day</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Real liver</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Made for big dogs</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Made in Canada</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg></div></div>
 <!-- TT POUR PHOTO: scroll animation, start -->
 <style>
-.tpp{position:relative;height:300vh;background:#0E1A44}
+.tpp{position:relative;height:420vh;background:#0E1A44}
 .tpp-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0E1A44}
-.tpp-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 55% at var(--gx,60%) var(--gy,45%),rgba(70,96,190,.28),rgba(14,26,68,0) 70%)}
-.tpp-floor,.tpp-shadow,.tpp-haze{position:absolute;pointer-events:none}.tpp-floor,.tpp-haze{inset:0}.tpp-shadow{left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(2,5,20,.75),rgba(2,5,20,.35) 55%,rgba(2,5,20,0));filter:blur(4px)}.tpp-haze{background:linear-gradient(90deg,rgba(14,26,68,.30),rgba(14,26,68,0) 42%)}#tppDog{filter:blur(.7px) brightness(.9) saturate(.94)}.tpp img{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity;user-select:none;pointer-events:none;-webkit-user-drag:none}
+.tpp-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(48% 60% at var(--gx,66%) 55%,rgba(70,96,190,.32),rgba(14,26,68,0) 70%)}
+.tpp-beam{position:absolute;top:0;height:100%;pointer-events:none;background:linear-gradient(90deg,rgba(212,242,58,0),rgba(236,211,174,.07) 50%,rgba(212,242,58,0));opacity:var(--bo,0)}
+.tpp-floor{position:absolute;inset:0;pointer-events:none}
+.tpp-shadow{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(2,5,20,.75),rgba(2,5,20,.35) 55%,rgba(2,5,20,0));filter:blur(4px)}
+.tpp img{position:absolute;left:0;top:0;will-change:transform;user-select:none;pointer-events:none;-webkit-user-drag:none}
 .tpp canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.tpp-grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.tpp-grain{position:absolute;inset:-50%;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .tpp-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(5,10,32,.55))}
-.tpp-cue{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.7);font:600 12px/1 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;transition:opacity .4s}
+/* benefit panels */
+.tpp-copy{position:absolute;z-index:3;left:max(24px,calc((100vw - 1240px)/2 + 24px));top:50%;transform:translateY(-50%);width:min(560px,46vw);height:min(560px,70vh)}
+.tpp-panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;color:#fff;opacity:0;transform:translateY(40px);will-change:opacity,transform}
+.tpp-k{display:flex;align-items:center;gap:16px}
+.tpp-ic{flex:none;width:72px;height:72px;border-radius:50%;background:#D4F23A;color:#0E1A44;display:flex;align-items:center;justify-content:center}
+.tpp-ic svg{width:38px;height:38px}
+.tpp-n{font:800 14px/1 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.6)}
+.tpp-word{margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(110px,15vw,230px);line-height:.82;color:#D4F23A;letter-spacing:.005em}
+.tpp-big{font-family:'Anton',Impact,sans-serif;font-size:clamp(34px,4vw,58px);line-height:1;text-transform:uppercase;color:#fff}
+.tpp-sub{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.4;color:rgba(255,255,255,.8);max-width:420px}
+.tpp-dots{position:absolute;z-index:3;right:max(20px,calc((100vw - 1240px)/2 + 24px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.tpp-dots i{display:block;width:8px;height:30px;border-radius:8px;background:rgba(255,255,255,.22);transition:background .3s,height .3s}
+.tpp-dots i.on{background:#D4F23A;height:44px}
+.tpp-cue{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.7);font:600 12px/1 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;transition:opacity .4s;z-index:3}
 .tpp-cue i{display:block;width:1px;height:34px;background:linear-gradient(#D4F23A,rgba(212,242,58,0))}
-@media (prefers-reduced-motion:reduce){.tpp{height:auto}.tpp-pin{position:relative;height:100svh;max-height:820px}.tpp-cue{display:none}}
+@media (max-width:860px){
+ .tpp-copy{left:20px;right:20px;width:auto;top:max(70px,9vh);transform:none;height:44vh}
+ .tpp-panel{justify-content:flex-start;gap:10px}
+ .tpp-word{font-size:clamp(92px,28vw,140px)}
+ .tpp-ic{width:52px;height:52px}.tpp-ic svg{width:28px;height:28px}
+ .tpp-dots{right:14px;top:auto;bottom:24px;transform:none;flex-direction:row}.tpp-dots i{width:26px;height:6px}.tpp-dots i.on{width:40px;height:6px}
+}
+@media (prefers-reduced-motion:reduce){
+ .tpp{height:auto}.tpp-pin{position:relative;height:auto;min-height:100svh;padding:80px 0}
+ .tpp-copy{position:relative;left:auto;top:auto;transform:none;width:auto;height:auto;max-width:1240px;margin:0 auto;padding:0 24px;display:grid;gap:56px}
+ .tpp-panel{position:relative;opacity:1;transform:none}
+ .tpp-cue,.tpp-dots,.tpp canvas,.tpp img,.tpp-shadow{display:none}
+}
 </style>
-<section class="tpp" id="pour" aria-label="A scoop of Tummy Theory powder pouring onto a big dog's food">
+<section class="tpp" id="pour" aria-label="What one scoop does: gut, joint and taste">
  <div class="tpp-pin">
   <div class="tpp-glow"></div>
+  <div class="tpp-beam" id="tppBeam"></div>
   <div class="tpp-floor" id="tppFloor"></div>
-  <img id="tppDog" src="img/pour-dog.webp" width="614" height="700" alt="" loading="lazy" decoding="async">
-  <div class="tpp-haze"></div>
   <div class="tpp-shadow" id="tppShadow"></div>
-  <img id="tppBowl" src="img/pour-bowl.webp" width="765" height="526" alt="" loading="lazy" decoding="async">
   <canvas id="tppBack"></canvas>
-  <img id="tppScoopE" src="img/pour-scoop-empty.webp" width="672" height="467" alt="" loading="lazy" decoding="async">
-  <img id="tppScoop" src="img/pour-scoop.webp" width="672" height="467" alt="" loading="lazy" decoding="async">
+  <img id="tppBowl" src="img/pour-bowl.webp" width="765" height="526" alt="" loading="lazy" decoding="async">
   <canvas id="tppFront"></canvas>
+  <div class="tpp-copy">
+   <div class="tpp-panel"><div class="tpp-k"><span class="tpp-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="9" rx="4.2" ry="3" transform="rotate(-30 9 9)"/><ellipse cx="16" cy="16.5" rx="4.2" ry="3" transform="rotate(-30 16 16.5)"/><circle cx="17.5" cy="6.5" r="1.6"/><circle cx="6.5" cy="17.5" r="1.6"/></svg></span><span class="tpp-n">01 / 03</span></div><h2 class="tpp-word">GUT</h2><div class="tpp-big">10 billion live cultures</div><p class="tpp-sub">In every scoop, for healthy digestion.</p></div>
+   <div class="tpp-panel"><div class="tpp-k"><span class="tpp-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg></span><span class="tpp-n">02 / 03</span></div><h2 class="tpp-word">JOINT</h2><div class="tpp-big">2,000 mg green lipped mussel</div><p class="tpp-sub">In every scoop, for healthy joints.</p></div>
+   <div class="tpp-panel"><div class="tpp-k"><span class="tpp-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 7 0 0 1-18 0Z"/><path d="M8 8.5c.8-1.5 2.4-1.5 3.2-.4M13 8c.8-1.5 2.5-1.4 3.2 0"/><path d="M9 21h6"/></svg></span><span class="tpp-n">03 / 03</span></div><h2 class="tpp-word">TASTE</h2><div class="tpp-big">Real liver</div><p class="tpp-sub">So they eat it, every single day.</p></div>
+  </div>
+  <div class="tpp-dots" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="tpp-vig"></div>
   <div class="tpp-grain"></div>
   <div class="tpp-cue" id="tppCue">Scroll<i></i></div>
@@ -316,131 +358,127 @@ html,body{overflow-x:clip}
 (function(){
  var sec=document.getElementById('pour');if(!sec)return;
  var pin=sec.firstElementChild,$=function(i){return document.getElementById(i)};
- var dog=$('tppDog'),bowl=$('tppBowl'),scoop=$('tppScoop'),cb=$('tppBack'),cf=$('tppFront'),cue=$('tppCue'),scoopE=$('tppScoopE'),floor=$('tppFloor'),shadow=$('tppShadow'),glow=pin.querySelector('.tpp-glow');
+ var bowl=$('tppBowl'),cb=$('tppBack'),cf=$('tppFront'),cue=$('tppCue'),floor=$('tppFloor'),shadow=$('tppShadow'),beam=$('tppBeam'),glow=pin.querySelector('.tpp-glow');
+ var panels=[].slice.call(pin.querySelectorAll('.tpp-panel')),dots=[].slice.call(pin.querySelectorAll('.tpp-dots i'));
  var xb=cb.getContext('2d'),xf=cf.getContext('2d');
  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
  function cl(v,a,b){return v<a?a:v>b?b:v}
  function seg(p,a,b){return cl((p-a)/(b-a),0,1)}
  function ez(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
- function lerp(a,b,t){return a+(b-a)*t}
  function img(src){var i=new Image();i.decoding='async';i.src=src;return i}
- var base=scoop.getAttribute('src').replace(/pour-scoop\.webp$/,'');
  var STR=null,MND=null;
- var SC={w:672,h:467,lip:[.19,.84]};      // where powder leaves the scoop
- var BW={w:765,h:526,cy:.2,rx:.40,ry:.12}; // top of the kibble
- var DG={w:614,h:700};
- var POUR=[.24,.80],ST={w:360,h:416,core:.55};
- var W=0,H=0,dpr=1,L={},K=1;
- function layout(){
-  W=pin.clientWidth;H=pin.clientHeight;dpr=Math.min(window.devicePixelRatio||1,2);
-  [cb,cf].forEach(function(c){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)});
-  if(W/H<0.9){
-   L.sw=W*.52;L.bw=W*.84;L.bx=W*.64;L.btop=H*.79;L.dh=H*.50;L.dleft=-W*.34;L.sy=H*.16;
-  }else{
-   L.sw=Math.min(W*.27,H*.5);L.bw=Math.min(W*.34,H*.62);L.bx=W*.60;L.btop=-1;L.dh=H*.80;L.dleft=W*.06;L.sy=H*.2;
-  }
-  L.sh=L.sw*SC.h/SC.w;L.bh=L.bw*BW.h/BW.w;if(L.btop<0)L.btop=H-L.bh-H*.04;L.dw=L.dh*DG.w/DG.h;
-  L.sx=L.bx-(SC.lip[0]-.5)*L.sw;L.sy=Math.max(L.sy,L.sh*.55);
-  K=Math.max(W,H)/1400;var hz=L.btop+L.bh*.80;floor.style.background='linear-gradient(to bottom,rgba(60,84,170,0) '+(hz-H*.12).toFixed(0)+'px,rgba(60,84,170,.16) '+hz.toFixed(0)+'px,rgba(3,7,28,.55) 100%)';bowl.style.filter='drop-shadow(0 '+(L.bh*.06).toFixed(0)+'px '+(L.bh*.08).toFixed(0)+'px rgba(2,6,24,.6))';seed=7;build();last=-1;
- }
- function scoopPose(p){
-  var t=ez(seg(p,.04,.26)),out=ez(seg(p,.83,.93));
-  var r=lerp(30,0,t)+Math.sin(seg(p,POUR[0],POUR[1])*Math.PI*8)*1.0*(1-out);
-  return{x:L.sx+(1-t)*L.sw*.08+out*W*.25,y:L.sy-(1-t)*L.sh*.12-out*H*.45,r:r-out*35,o:1-Math.pow(out,.6)};
- }
- function lipOf(s){var lx=(SC.lip[0]-.5)*L.sw,ly=(SC.lip[1]-.5)*L.sh,a=s.r*Math.PI/180;return{x:s.x+lx*Math.cos(a)-ly*Math.sin(a),y:s.y+lx*Math.sin(a)+ly*Math.cos(a)}}
- function rim(){return{cx:L.bx,cy:L.btop+BW.cy*L.bh,rx:BW.rx*L.bw,ry:BW.ry*L.bh}}
- var seed=7;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
+ var BW={w:765,h:526,cy:.2,rx:.40,ry:.12};
+ var FLOW=[.04,.92],ST={w:360,h:416,core:.55};
+ var PAN=[[0,.33],[.33,.66],[.66,1.01]];
+ var W=0,H=0,dpr=1,L={},K=1,seed=7;
+ function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
  function gauss(){return(rnd()+rnd()+rnd()+rnd()-2)/2}
  var G=[],MOTE=[],BOK=[],PUFF=[];
  var COL=['#d9bb92','#c8a479','#ead2ae','#bb9266','#f3e4c8','#ab8255'];
+ function layout(){
+  W=pin.clientWidth;H=pin.clientHeight;dpr=Math.min(window.devicePixelRatio||1,2);
+  [cb,cf].forEach(function(c){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)});
+  if(W<=860){L.bw=Math.min(W*.86,H*.55);L.bx=W*.5;}else{L.bw=Math.min(W*.36,H*.64);L.bx=W*.68;}
+  L.bh=L.bw*BW.h/BW.w;L.btop=H-L.bh-H*.05;L.cw=L.bw*.16;
+  K=Math.max(W,H)/1400;
+  var hz=L.btop+L.bh*.80;floor.style.background='linear-gradient(to bottom,rgba(60,84,170,0) '+(hz-H*.12).toFixed(0)+'px,rgba(60,84,170,.16) '+hz.toFixed(0)+'px,rgba(3,7,28,.55) 100%)';
+  bowl.style.filter='drop-shadow(0 '+(L.bh*.06).toFixed(0)+'px '+(L.bh*.08).toFixed(0)+'px rgba(2,6,24,.6))';
+  bowl.style.width=L.bw+'px';bowl.style.height=L.bh+'px';bowl.style.transform='translate3d('+(L.bx-L.bw/2).toFixed(1)+'px,'+L.btop.toFixed(1)+'px,0)';
+  shadow.style.width=L.bw*1.12+'px';shadow.style.height=L.bh*.26+'px';shadow.style.transform='translate3d('+(L.bx-L.bw*.56).toFixed(1)+'px,'+(L.btop+L.bh*.8).toFixed(1)+'px,0)';
+  beam.style.left=(L.bx-L.bw*.3)+'px';beam.style.width=(L.bw*.6)+'px';
+  glow.style.setProperty('--gx',(100*L.bx/W).toFixed(1)+'%');
+  seed=7;build();last=-1;
+ }
+ function rim(){return{cx:L.bx,cy:L.btop+BW.cy*L.bh,rx:BW.rx*L.bw,ry:BW.ry*L.bh}}
  function build(){
   G=[];MOTE=[];BOK=[];PUFF=[];
-  var n=W<700?1400:2600;
+  var n=W<700?1100:2200;
   for(var i=0;i<n;i++){
-   var t0=POUR[0]+.03+(POUR[1]-POUR[0]-.08)*rnd(),dust=rnd()<.45;
-   G.push({t0:t0,dx:gauss()*L.sw*.06,vx:gauss()*(dust?3:1),sp:dust?.5+rnd()*.3:.85+rnd()*.3,sw:rnd()*6.28,
-    r:dust?(.6+rnd()*.9)*K:(1.1+rnd()*1.6)*K,c:COL[(rnd()*COL.length)|0],gl:!dust&&rnd()<.08,big:!dust&&rnd()<.04,dust:dust});
+   var dust=rnd()<.5;
+   G.push({ph:rnd(),dx:gauss()*L.cw*(dust?1.1:.55),vx:gauss()*(dust?2.5:.8),sp:dust?.55+rnd()*.3:.85+rnd()*.35,sw:rnd()*6.28,
+    r:dust?(.6+rnd()*.9)*K:(1.1+rnd()*1.7)*K,c:COL[(rnd()*COL.length)|0],gl:!dust&&rnd()<.08,big:!dust&&rnd()<.04,dust:dust});
   }
-  for(i=0;i<220;i++)MOTE.push({x:rnd(),y:rnd(),r:(.7+rnd()*1.6)*K,v:.15+rnd()*.6,a:.12+rnd()*.3,ph:rnd()*6.28});
-  for(i=0;i<30;i++)BOK.push({x:.4+rnd()*.55,y:rnd(),r:(8+rnd()*26)*K,v:.4+rnd()*1.1,a:.05+rnd()*.1,t:POUR[0]+rnd()*(POUR[1]-POUR[0])});
-  for(i=0;i<500;i++)PUFF.push({t0:POUR[0]+.05+rnd()*(POUR[1]-POUR[0]-.03),a:Math.PI+rnd()*Math.PI,v:.3+rnd(),r:(.7+rnd()*1.4)*K,c:COL[(rnd()*COL.length)|0]});
+  for(i=0;i<260;i++)MOTE.push({x:rnd(),y:rnd(),r:(.7+rnd()*1.7)*K,v:.1+rnd()*.5,a:.12+rnd()*.3,ph:rnd()*6.28,c:rnd()<.5?'#e6ecff':'#ead2ae'});
+  for(i=0;i<34;i++)BOK.push({x:rnd(),y:rnd(),r:(8+rnd()*26)*K,v:.2+rnd()*.6,a:.04+rnd()*.08});
+  for(i=0;i<420;i++)PUFF.push({ph:rnd(),a:Math.PI+rnd()*Math.PI,v:.3+rnd(),r:(.7+rnd()*1.4)*K,c:COL[(rnd()*COL.length)|0]});
  }
  var spr=document.createElement('canvas');spr.width=spr.height=64;(function(){var g=spr.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(236,211,174,1)');r.addColorStop(.45,'rgba(236,211,174,.35)');r.addColorStop(1,'rgba(236,211,174,0)');g.fillStyle=r;g.fillRect(0,0,64,64)})();
- // stream drawn into an offscreen canvas so it can be masked
  var sc=document.createElement('canvas'),sx=sc.getContext('2d');
- function place(el,x,y,w,h,r,o,s){el.style.width=w+'px';el.style.height=h+'px';el.style.transform='translate3d('+(x-w/2).toFixed(1)+'px,'+(y-h/2).toFixed(1)+'px,0) rotate('+(r||0).toFixed(2)+'deg) scale('+(s||1)+')';el.style.opacity=o}
- function drawStream(p,lp,R){
-  if(!STR||!STR.complete||!STR.naturalWidth)return;
-  var head=seg(p,POUR[0],POUR[0]+.05),tail=seg(p,POUR[1]-.03,POUR[1]+.03);
-  if(head<=0||tail>=1)return;
-  var top=lp.y,bot=R.cy,len=bot-top;if(len<20)return;
-  var y0=top+len*ez(tail),y1=top+len*Math.min(1,head*1.05);
-  var tw=L.sw*.62,th=tw*ST.h/ST.w;                    // tile size on screen
-  var pad=tw;sc.width=Math.ceil((tw+pad*2)*dpr);sc.height=Math.ceil((len+4)*dpr);
+ // soft column of powder from the dark above into the bowl
+ function drawStream(p,R,flow,clock){
+  if(!STR||!STR.complete||!STR.naturalWidth||flow<=0)return;
+  var top=0,len=R.cy;
+  var tw=L.cw*2.6,th=tw*ST.h/ST.w,pad=tw;
+  sc.width=Math.ceil((tw+pad*2)*dpr);sc.height=Math.ceil((len+4)*dpr);
   sx.setTransform(dpr,0,0,dpr,0,0);sx.clearRect(0,0,sc.width,sc.height);
-  var off=(p*H*5.5)%th;                                // texture slides down as you scroll
-  var strips=16;
-  for(var k=0;k<strips;k++){                            // narrow at the lip, fanning out lower down
-   var ya=len*k/strips,yb=len*(k+1)/strips,f=.40+.42*Math.pow((ya+yb)/2/len,1.1),w=tw*f;
+  var off=(clock*th*1.6)%th,strips=14;
+  for(var k=0;k<strips;k++){
+   var ya=len*k/strips,yb=len*(k+1)/strips,f=.55+.25*Math.pow((ya+yb)/2/len,1.4),w=tw*f;
    sx.save();sx.beginPath();sx.rect(0,ya,sc.width,yb-ya+.5);sx.clip();
    for(var ty=-th+off;ty<len;ty+=th){sx.drawImage(STR,pad+tw/2-w*ST.core,ty,w,th)}
    sx.restore();
   }
-  sx.globalCompositeOperation='destination-in';         // fade the ends
+  sx.globalCompositeOperation='destination-in';
   var g=sx.createLinearGradient(0,0,0,len);
-  var a0=(y0-top)/len,a1=(y1-top)/len;
-  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(Math.min(.999,a0),'rgba(0,0,0,0)');g.addColorStop(Math.min(.999,a0+.06),'rgba(0,0,0,1)');
-  g.addColorStop(Math.max(Math.min(.999,a0+.07),a1-.08),'rgba(0,0,0,1)');g.addColorStop(Math.max(Math.min(1,a0+.08),a1),'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0)');
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.35,'rgba(0,0,0,.55)');g.addColorStop(.75,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,1)');
   sx.fillStyle=g;sx.fillRect(0,0,sc.width,len);sx.globalCompositeOperation='source-over';
-  xb.globalAlpha=1;xb.drawImage(sc,lp.x-pad-tw/2,top,sc.width/dpr,sc.height/dpr);
+  xb.globalAlpha=flow*.9;xb.drawImage(sc,R.cx-pad-tw/2,top,sc.width/dpr,sc.height/dpr);xb.globalAlpha=1;
  }
+ var t0=performance.now();
  function render(p){
-  var R=rim(),s=scoopPose(p),lean=ez(seg(p,.3,.9));
-  place(dog,L.dleft+L.dw/2+lean*L.dw*.03,H-L.dh/2+L.dh*.02,L.dw,L.dh,-lean*2,1,1+lean*.03);
-  place(bowl,L.bx,L.btop+L.bh/2,L.bw,L.bh,0,1);
-  place(scoopE,s.x,s.y,L.sw,L.sh,s.r,s.o);place(scoop,s.x,s.y,L.sw,L.sh,s.r,s.o);var dr=ez(seg(p,POUR[0]+.03,POUR[1])),mx=lerp(118,30,dr),mk='linear-gradient(45deg,#000 '+mx.toFixed(1)+'%,rgba(0,0,0,0) '+(mx+9).toFixed(1)+'%)';scoop.style.webkitMaskImage=scoop.style.maskImage=mk;
-  place(shadow,L.bx,L.btop+L.bh*.93,L.bw*1.12,L.bh*.26,0,1);
-  glow.style.setProperty('--gx',(100*L.bx/W).toFixed(1)+'%');glow.style.setProperty('--gy',(100*(L.sy+R.cy)/2/H).toFixed(1)+'%');
-  cue.style.opacity=1-seg(p,.01,.06);
+  var R=rim(),clock=(performance.now()-t0)/1000,flow=seg(p,FLOW[0],FLOW[0]+.05)*(1-seg(p,FLOW[1]-.03,FLOW[1]+.04));
+  cue.style.opacity=1-seg(p,.01,.05);beam.style.setProperty('--bo',flow.toFixed(3));
+  // panels
+  var on=0;
+  for(var j=0;j<panels.length;j++){
+   var a=PAN[j][0],b=PAN[j][1],inn=j==0?1:seg(p,a-.02,a+.06),out=j==panels.length-1?0:seg(p,b-.06,b+.01),o=inn*(1-out);
+   panels[j].style.opacity=o.toFixed(3);panels[j].style.transform='translateY('+((1-inn)*50-out*50).toFixed(1)+'px)';
+   if(p>=a)on=j;
+  }
+  dots.forEach(function(d,i){d.classList.toggle('on',i==on)});
   xb.setTransform(dpr,0,0,dpr,0,0);xb.clearRect(0,0,W,H);xf.setTransform(dpr,0,0,dpr,0,0);xf.clearRect(0,0,W,H);
   var i,q;
-  for(i=0;i<MOTE.length;i++){var m=MOTE[i],my=((m.y-p*m.v*1.2)%1+1)%1;xb.globalAlpha=m.a*(.55+.45*Math.sin(m.ph+p*24));xb.fillStyle='#e6ecff';xb.fillRect(m.x*W,my*H,m.r,m.r)}
-  var lp=lipOf(scoopPose(cl(p,POUR[0],POUR[1]))),fall=Math.max(R.cy-lp.y,60);
-  var flow=seg(p,POUR[0]+.02,POUR[0]+.06)*(1-seg(p,POUR[1]-.03,POUR[1]+.02));
-  // mound of real powder growing on the kibble
-  var landed=seg(p,POUR[0]+.06,POUR[1]+.03);
-  if(landed>0&&MND&&MND.complete&&MND.naturalWidth){
-   var mw=R.rx*(.25+.75*landed),mh=mw*.42;xb.globalAlpha=Math.min(1,landed*2.5);
-   xb.drawImage(MND,lp.x-mw/2,R.cy-mh*.55,mw,mh);
-  }
-  drawStream(p,lp,R);
+  for(i=0;i<MOTE.length;i++){var m=MOTE[i],my=((m.y+clock*m.v*.02+p*m.v*.6)%1+1)%1;xb.globalAlpha=m.a*(.55+.45*Math.sin(m.ph+clock*1.3));xb.fillStyle=m.c;xb.fillRect(m.x*W+Math.sin(m.ph+clock*.3)*6,my*H,m.r,m.r)}
+  var landed=seg(p,FLOW[0]+.04,FLOW[1]);
+  if(landed>0&&MND&&MND.complete&&MND.naturalWidth){var mw=R.rx*(.3+.75*landed),mh=mw*.42;xf.globalAlpha=Math.min(1,landed*3);xf.drawImage(MND,R.cx-mw/2,R.cy-mh*.55,mw,mh)}
+  drawStream(p,R,flow,clock);
+  var fall=R.cy;
   for(i=0;i<G.length;i++){
-   q=G[i];if(p<q.t0)continue;var a=(p-q.t0)/(.11/q.sp);if(a>1.2)continue;
-   var y=lp.y+fall*(q.dust?a*a*.8:a*a),x=lp.x+q.dx*(.3+a)+(q.vx*a*a*14+Math.sin(q.sw+a*5)*a*(q.dust?10:2))*K;
+   q=G[i];var a2=((q.ph+clock*q.sp*.42)%1);
+   var y=fall*(q.dust?a2*.95+a2*a2*.05:a2*a2*.4+a2*.6)-8,x=R.cx+q.dx*(.7+a2*.5)+(q.vx*a2*a2*14+Math.sin(q.sw+a2*5+clock)*(q.dust?10:2))*K;
    if(y>R.cy-R.ry*.1)continue;
-   var ctx=q.big?xf:xb;ctx.globalAlpha=q.dust?.4*(1-a*.5):(q.gl?.95:.85);ctx.fillStyle=q.gl?'#fff6e4':q.c;
-   ctx.fillRect(x,y,q.r,q.r*(1+a*(q.dust?.2:.8)));
+   var ctx=q.big?xf:xb;ctx.globalAlpha=flow*Math.min(1,a2*4)*(q.dust?.38:(q.gl?.95:.82));ctx.fillStyle=q.gl?'#fff6e4':q.c;
+   ctx.fillRect(x,y,q.r,q.r*(1+a2*(q.dust?.2:1.2)));
   }
-  for(i=0;i<PUFF.length;i++){q=PUFF[i];if(p<q.t0||p>q.t0+.045||flow<=0)continue;var t=(p-q.t0)/.045;
-   var px=lp.x+Math.cos(q.a)*q.v*t*34*K,py=R.cy-R.ry*.15+Math.sin(q.a)*q.v*t*26*K+t*t*20*K;
-   xb.globalAlpha=(1-t)*.75*flow;xb.fillStyle=q.c;xb.fillRect(px,py,q.r,q.r)}
-  for(i=0;i<BOK.length;i++){var b=BOK[i];if(p<b.t-.1||p>b.t+.3)continue;var v=seg(p,b.t-.1,b.t+.3);
-   xf.globalAlpha=b.a*Math.sin(v*Math.PI);xf.drawImage(spr,b.x*W-b.r,(b.y+.25-v*b.v*.7)*H-b.r,b.r*2,b.r*2)}
+  for(i=0;i<PUFF.length;i++){q=PUFF[i];var t=((q.ph+clock*.9)%1);
+   var px=R.cx+Math.cos(q.a)*q.v*t*40*K,py=R.cy-R.ry*.15+Math.sin(q.a)*q.v*t*28*K+t*t*22*K;
+   xf.globalAlpha=(1-t)*.7*flow;xf.fillStyle=q.c;xf.fillRect(px,py,q.r,q.r)}
+  for(i=0;i<BOK.length;i++){var bk=BOK[i],by=((bk.y-clock*bk.v*.015-p*bk.v*.5)%1+1)%1;
+   xf.globalAlpha=bk.a*(.6+.4*Math.sin(clock*.7+i));xf.drawImage(spr,bk.x*W-bk.r,by*H-bk.r,bk.r*2,bk.r*2)}
   xb.globalAlpha=1;xf.globalAlpha=1;
  }
- function progress(){if(reduce)return .7;var r=sec.getBoundingClientRect();return cl(-r.top/(r.height-window.innerHeight),0,1)}
- var last=-1,ticking=false,vis=false,ready=false;
- function tick(){ticking=false;if(!ready)return;var p=progress();if(Math.abs(p-last)<1e-5)return;last=p;render(p)}
- function req(){if(!ticking){ticking=true;requestAnimationFrame(tick)}}
- function start(){if(ready)return;ready=true;[dog,bowl,scoop,scoopE].forEach(function(i){i.loading='eager'});
-  STR=img(base+'pour-stream.webp');MND=img(base+'pour-mound.webp');STR.onload=MND.onload=function(){last=-1;req()};layout();req()}
- if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){start();req()}},{rootMargin:'600px 0px'}).observe(sec)}else{vis=true;start()}
- window.addEventListener('scroll',function(){if(vis)req()},{passive:true});
- window.addEventListener('resize',function(){if(ready){layout();req()}});
+ function progress(){var r=sec.getBoundingClientRect();return cl(-r.top/(r.height-window.innerHeight),0,1)}
+ var last=-1,vis=false,ready=false,raf=0;
+ function loop(){raf=0;if(!vis||!ready)return;render(progress());raf=requestAnimationFrame(loop)}
+ function start(){if(ready)return;ready=true;bowl.loading='eager';
+  STR=img('img/pour-stream.webp');MND=img('img/pour-mound.webp');layout()}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){start();if(!raf)raf=requestAnimationFrame(loop)}},{rootMargin:'200px 0px'}).observe(sec)}else{vis=true;start();loop()}
+ window.addEventListener('resize',function(){if(ready)layout()});
 })();
 </script>
 <!-- TT POUR PHOTO: scroll animation, end -->
+
+<section class="tt-sec tt-navy tt-railsec" aria-label="Made for big dogs">
+<div class="tt-rail-head"><p class="tt-eyebrow"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>Made for big dogs</p><h2 class="tt-rail-h">Built for the big ones.</h2></div>
+<div class="tt-rail" tabindex="0" aria-label="Photos of big dogs">
+<figure class="tt-card" style="--r:-3deg"><img loading="lazy" src="img/dog-golden-navy.webp" alt="A golden retriever looking up, ready for dinner" style="object-position:40% 30%"><figcaption><b>GUT</b>10 billion live cultures</figcaption></figure>
+<figure class="tt-card" style="--r:2.5deg"><img loading="lazy" src="img/4aeb0cfeffd4f141e37acd8b78f277ca.webp" alt="A Bernese mountain dog sitting in a bright room" style="object-position:82% 50%"><figcaption><b>JOINT</b>2,000 mg green lipped mussel</figcaption></figure>
+<figure class="tt-card" style="--r:-2deg"><img loading="lazy" src="img/ce8a5174ea39e467a0c986c04512d113.webp" alt="A big dog's paws beside an empty white bowl" style="object-position:50% 60%"><figcaption><b>TASTE</b>Real liver, so they eat it</figcaption></figure>
+<figure class="tt-card" style="--r:3deg"><img loading="lazy" src="img/e696f290b8c1c5de8ecb722e6ed18064.webp" alt="A German shepherd, a black Labrador and a Great Dane sit side by side" style="object-position:50% 60%"><figcaption><b>ONE SCOOP</b>A big dog dose, every day</figcaption></figure>
+</div>
+</section>
+
 
 
 
@@ -643,6 +681,7 @@ html,body{overflow-x:clip}
   document.querySelectorAll('.tt-form-wrap input[type=email]').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();i.closest('.tt-form-wrap').querySelector('[data-join]').click();}});});
 })();
 </script>
+<canvas class="tt-drift" id="ttDrift" aria-hidden="true"></canvas>
 <a class="tt-sticky" id="ttSticky" href="#offer">Join the list</a>
 <script src="js/motion.js" defer></script>
 </body>

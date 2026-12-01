@@ -135,7 +135,7 @@
   var box = document.getElementById('ttSpin');
   if (!box || document.documentElement.classList.contains('tt-calm')) return;
   var cv = box.querySelector('canvas'), x = cv.getContext('2d');
-  var G = { W: 760, H: 1020, cx: 379.3, r: 315.74, y0: 287.79, y1: 924.85, K: 5.59, FW: 991.91, FWW: 1587 };
+  var G = { W: 760, H: 655, cx: 379.39, r: 324.58, y0: 199.74, y1: 587.05, K: 9.74, FW: 1019.71, FWW: 2039 };
   var src = { base: 'jar-base.webp', lab: 'jar-label.webp', mul: 'jar-mul.png', scr: 'jar-scr.png' }, I = {}, left = 4, run = true, t0 = 0;
   Object.keys(src).forEach(function (k) {
     var im = new Image(); im.onload = function () { if (--left === 0) start(); }; im.src = 'img/jar/' + src[k]; I[k] = im;

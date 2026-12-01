@@ -107,6 +107,15 @@ details summary::-webkit-details-marker{display:none}
 .hx-mstrip-d{padding-top:12px!important}
 .hb-strip{padding:18px 0 22px}
 }
+.tt-ann{background:#D4F23A;color:#0E1A44;text-align:center;font-size:14px;line-height:20px;font-weight:700;padding:10px 24px}
+.tt-hd{background:#0E1A44;position:sticky;top:0;z-index:50;overflow:hidden}
+.tt-hd-in{max-width:1240px;margin:0 auto;padding:18px 24px 10px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tt-logo{display:flex;flex-direction:column;font-family:'Anton',Impact,sans-serif;color:#FFFFFF;text-decoration:none;font-size:clamp(26px,2.6vw,36px);line-height:.92;letter-spacing:.01em;position:relative}
+.tt-logo-b{position:relative;padding-bottom:7px}
+.tt-logo-b:after{content:"";position:absolute;left:-200vw;right:0;bottom:0;height:5px;background:#D4F23A}
+.tt-logo sup{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:.28em;vertical-align:top;position:relative;top:.1em;margin-left:2px;letter-spacing:0}
+.tt-hd-cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:9999px;background:#D4F23A;color:#0E1A44;font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap}
+.tt-hd-cta:hover{background:#FFFFFF}
 </style>
 
 <style>header a{white-space:nowrap}.tt-err{overflow-wrap:anywhere;max-width:100%;box-sizing:border-box;font-size:14px;line-height:20px;font-weight:700;color:#B3261E;background:#fff;border-radius:8px;padding:6px 10px}
@@ -157,14 +166,11 @@ fbq('init',id);fbq('track','PageView');})();
 <body>
 <div id="top" style="background: #FFFFFF; color: #0E1A44; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 18px; line-height: 28px; min-height: 100vh">
 
-<div style="background: #0E1A44; color: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; line-height: 20px; font-weight: 500; padding-top: 12px; padding-bottom: 12px">Coming soon. Not yet for sale. The first 500 tubs will have your dog's name on them.</div>
-</div>
-
-<header style="border-bottom: 1px solid #D9DEE8">
-<div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
-<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-family: 'Anton', Impact, sans-serif; font-size: clamp(30px,3.2vw,44px); line-height: 1; letter-spacing: 0.01em; color: #0E1A44">TUMMY THEORY</div><div style="font-size: 13px; line-height: 18px; font-weight: 500; color: #0E1A44; opacity: 0.8">Daily gut and joint support</div></div>
-<a href="#offer" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border-radius: 9999px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; box-sizing: border-box; min-height: 48px; padding: 0 24px; font-size: 16px; background: #0E1A44; color: #FFFFFF">Join the list</a>
+<div class="tt-ann">Coming soon. Not yet for sale. The first 500 tubs will have your dog's name on them.</div>
+<header class="tt-hd">
+<div class="tt-hd-in">
+<a class="tt-logo" href="#top" aria-label="Tummy Theory home"><span>TUMMY</span><span class="tt-logo-b">THEORY<sup>TM</sup></span></a>
+<a class="tt-hd-cta" href="#offer">Join the list</a>
 </div>
 </header>
 

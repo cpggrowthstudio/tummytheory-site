@@ -89,7 +89,7 @@
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
-    var n = W < 700 ? 22 : 45;
+    var n = W < 700 ? 42 : 84;
     P = [];
     for (var i = 0; i < n; i++) P.push(mk(Math.random() * H));
   }
@@ -104,8 +104,6 @@
     if (!run) return;
     var dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
     x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-    var fade = Math.max(0, 1 - scrollY / (innerHeight * .9)); c.style.opacity = fade.toFixed(3);
-    if (fade <= 0) { dsy = 0; requestAnimationFrame(frame); return; }
     for (var i = 0; i < P.length; i++) {
       var p = P[i];
       p.y += p.v * dt - dsy * (.08 + p.d * .25);  // drifts down, parallax with scroll
@@ -126,4 +124,39 @@
     run = !document.hidden; if (run) { last = 0; requestAnimationFrame(frame); }
   });
   requestAnimationFrame(frame);
+})();
+
+/* Hero jar: live cylinder wrap so the label turns smoothly, front only (about 24 degrees each way). */
+(function () {
+  var box = document.getElementById('ttSpin');
+  if (!box || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var cv = box.querySelector('canvas'), x = cv.getContext('2d');
+  var G = { W: 760, H: 1020, cx: 379.3, r: 315.74, y0: 287.79, y1: 924.85, K: 5.59, FW: 991.91, FWW: 1587 };
+  var src = { base: 'jar-base.webp', lab: 'jar-label.webp', mul: 'jar-mul.png', scr: 'jar-scr.png' }, I = {}, left = 4, run = true, t0 = 0;
+  Object.keys(src).forEach(function (k) {
+    var im = new Image(); im.onload = function () { if (--left === 0) start(); }; im.src = 'img/jar/' + src[k]; I[k] = im;
+  });
+  var band = document.createElement('canvas'), bx = band.getContext('2d');
+  function start() {
+    cv.width = G.W; cv.height = G.H; band.width = G.W; band.height = G.H;
+    box.classList.add('is-live'); t0 = performance.now(); requestAnimationFrame(frame);
+  }
+  function frame(ts) {
+    if (!run) return;
+    var phi = 24 * Math.sin((ts - t0) / 1000 * (2 * Math.PI / 12));     // one sway every 12 s
+    var off = (G.FWW - G.FW) / 2 + phi / 180 * G.FW, H = G.y1 - G.y0, lab = I.lab, sx = lab.naturalWidth / G.FWW, sy = lab.naturalHeight / H;
+    bx.globalCompositeOperation = 'source-over'; bx.clearRect(0, 0, G.W, G.H);
+    var a = Math.ceil(G.cx - G.r * .995), b = Math.floor(G.cx + G.r * .995);
+    for (var px = a; px < b; px++) {
+      var nx = (px + .5 - G.cx) / G.r, c = Math.sqrt(Math.max(0, 1 - nx * nx));
+      var u = off + (Math.asin(nx) / Math.PI + .5) * G.FW, du = G.FW / (Math.PI * G.r * Math.max(c, .05));
+      bx.drawImage(lab, u * sx, 0, Math.max(1, du) * sx, lab.naturalHeight, px, G.y0 + G.K * c, 1.02, H);
+    }
+    bx.globalCompositeOperation = 'multiply'; bx.drawImage(I.mul, 0, 0);
+    bx.globalCompositeOperation = 'screen'; bx.drawImage(I.scr, 0, 0);
+    bx.globalCompositeOperation = 'destination-in'; bx.drawImage(I.mul, 0, 0);
+    x.clearRect(0, 0, G.W, G.H); x.drawImage(I.base, 0, 0); x.drawImage(band, 0, 0);
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) requestAnimationFrame(frame); });
 })();

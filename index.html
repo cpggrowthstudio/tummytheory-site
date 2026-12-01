@@ -114,7 +114,7 @@ details summary::-webkit-details-marker{display:none}
 .tt-logo-b{position:relative;padding-bottom:7px}
 .tt-logo-b:after{content:"";position:absolute;left:-200vw;right:0;bottom:0;height:5px;background:#D4F23A}
 .tt-logo sup{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:.28em;vertical-align:top;position:relative;top:.1em;margin-left:2px;letter-spacing:0}
-.tt-hd-cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:9999px;background:#D4F23A;color:#0E1A44;font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap}
+.tt-hd-cta{font-family:'Schibsted Grotesk',system-ui,sans-serif;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:9999px;background:#D4F23A;color:#0E1A44;font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap}
 .tt-hd-cta:hover{background:#FFFFFF}
 </style>
 
@@ -146,7 +146,7 @@ details summary::-webkit-details-marker{display:none}
 .hb-photo.tt-tubstage{height:560px;min-height:0!important;align-self:center;background:radial-gradient(60% 55% at 50% 42%,#24357A 0%,#14214F 55%,#0E1A44 100%);display:flex;align-items:flex-end;justify-content:center;border:1px solid rgba(255,255,255,.08)}
 .hb-photo.tt-tubstage:after{content:"";position:absolute;left:22%;right:22%;bottom:7%;height:7%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:0}
 .hb-photo.tt-tubstage:before{content:"";position:absolute;left:50%;top:46%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(212,242,58,.16),transparent 70%);z-index:0}
-.hx-photo.tt-tubstage>img.tt-tub{position:relative;z-index:1;width:auto!important;height:80%!important;max-width:70%;object-fit:contain!important;margin-bottom:8%;transform:none!important;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.hx-photo.tt-tubstage>img.tt-tub{position:relative;z-index:1;width:auto!important;height:80%!important;max-width:70%;object-fit:contain!important;margin-bottom:8%;transform:none!important;animation:ttBob 6s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
 @media (max-width:860px){.hb-photo.tt-tubstage{height:300px}}
 </style>
 <!-- SETUP: paste your three IDs here. Nothing else needs editing. -->
@@ -162,10 +162,94 @@ window.TT_CONFIG = {
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init',id);fbq('track','PageView');})();
 </script>
+<script>document.documentElement.classList.add("js-motion")</script>
+<style id="tt-motion-css">
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+/* header hides on scroll down, returns on scroll up */
+.tt-hd{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tt-hd.is-hidden{transform:translateY(-100%)}
+.tt-progress{position:fixed;left:0;top:0;right:0;height:4px;z-index:60;pointer-events:none}
+.tt-progress span{display:block;height:100%;width:100%;background:#D4F23A;transform-origin:0 50%;transform:scaleX(0)}
+/* eyebrow pills */
+.tt-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 -6px;align-self:flex-start;font-size:13px;line-height:1;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#0E1A44}
+.tt-eyebrow .tt-spark{width:16px;height:16px;color:#0E1A44}
+.tt-navy .tt-eyebrow,#offer .tt-eyebrow{color:#D4F23A}.tt-navy .tt-eyebrow .tt-spark,#offer .tt-eyebrow .tt-spark{color:#D4F23A}
+.tt-bone .tt-eyebrow .tt-spark{color:#0E1A44}
+.tt-lime{background:#D4F23A;color:#0E1A44}
+.tt-bone{background:#F6F1E6}
+.tt-navy{background:#0E1A44;color:#fff}
+.tt-sec{position:relative}
+/* hero headline reveal */
+.tt-line{display:block;overflow:hidden;padding-bottom:.04em}
+.js-motion .tt-line>.hx-num{transform:translateY(108%);animation:ttUp 1s cubic-bezier(.2,.8,.2,1) forwards}
+.js-motion .tt-line:nth-child(2)>.hx-num{animation-delay:.14s}
+@keyframes ttUp{to{transform:none}}
+@keyframes ttBob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+/* rotating badge on the hero tub */
+.tt-tubstage{position:relative}
+.tt-badge{position:absolute;z-index:2;width:clamp(96px,11vw,150px);height:auto;right:14%;top:9%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+.tt-badge-ring{transform-origin:100px 100px;animation:ttSpin 18s linear infinite}
+@keyframes ttSpin{to{transform:rotate(360deg)}}
+.js-motion .tt-badge{opacity:0;transform:scale(.6) rotate(-30deg);animation:ttPop .8s .7s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes ttPop{to{opacity:1;transform:none}}
+/* powder specks */
+.tt-specks{position:absolute;inset:0;pointer-events:none;z-index:0}
+.tt-specks i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#F6F1E6;opacity:.55;box-shadow:0 0 10px rgba(246,241,230,.5);animation:ttDrift 7s var(--d) ease-in-out infinite;translate:0 calc(var(--py,0) * 1px)}
+@keyframes ttDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-14px)}}
+/* marquee */
+.tt-marquee{background:#D4F23A;color:#0E1A44;overflow:hidden;border-top:3px solid #0E1A44;border-bottom:3px solid #0E1A44;transform:rotate(-1.2deg);margin:-14px -20px 0;position:relative;z-index:3}
+.tt-marquee-track{display:flex;align-items:center;gap:26px;width:max-content;padding:14px 0;animation:ttMarq 34s linear infinite}
+.tt-marquee span{font-family:'Anton',Impact,sans-serif;font-size:clamp(22px,2.4vw,32px);line-height:1;text-transform:uppercase;white-space:nowrap;letter-spacing:.01em}
+.tt-marquee .tt-spark{width:20px;height:20px;flex:none}
+@keyframes ttMarq{to{transform:translateX(-50%)}}
+/* waves */
+.tt-wave{display:block;line-height:0;background:linear-gradient(var(--wa) 72%,var(--wc) 72%);margin:-1px 0 -3px;position:relative;z-index:1}
+.tt-wave svg{display:block;width:100%;height:clamp(44px,6vw,90px)}
+.tt-wave .w1{fill:var(--wb)}.tt-wave .w2{fill:var(--wc)}
+/* what's in it stage */
+.tt-instage{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;border-radius:32px;background:radial-gradient(55% 55% at 50% 48%,rgba(212,242,58,.22),rgba(212,242,58,0) 70%),#13225A}
+.tt-instage img{position:relative;z-index:1;height:78%;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5));animation:ttBob 6s ease-in-out infinite}
+.tt-sticker{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;padding:12px 18px;border-radius:18px;background:#D4F23A;color:#0E1A44;font-family:'Anton',Impact,sans-serif;font-size:clamp(22px,2.4vw,30px);line-height:1;box-shadow:6px 6px 0 #F6F1E6;border:3px solid #0E1A44}
+.tt-sticker small{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.tt-sticker-a{left:6%;top:18%;transform:rotate(-7deg)}
+.tt-sticker-b{right:6%;bottom:16%;transform:rotate(6deg);background:#FFFFFF}
+/* reveal on scroll */
+.js-motion .tt-rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.js-motion .tt-rv.is-in{opacity:1;transform:none}
+.js-motion .tt-sticker.tt-rv{transform:translateY(28px) scale(.8)}
+.js-motion .tt-sticker-a.tt-rv.is-in{transform:rotate(-7deg)}.js-motion .tt-sticker-b.tt-rv.is-in{transform:rotate(6deg)}
+/* buttons get a little life */
+[data-join],.tt-hd-cta,.tt-sticky{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+[data-join]:hover,.tt-hd-cta:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+/* footer */
+.tt-foot{background:#0E1A44;color:#fff;overflow:hidden}
+.tt-logo-lg{font-size:clamp(40px,5vw,64px)}
+.tt-foot-line{margin-top:14px;font-size:15px;line-height:22px;color:rgba(255,255,255,.78)}
+.tt-foot .tt-logo-b:after{left:-200vw}
+/* sticky mobile CTA */
+.tt-sticky{font-family:'Schibsted Grotesk',system-ui,sans-serif;position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:70;display:none;align-items:center;justify-content:center;min-height:54px;border-radius:9999px;background:#D4F23A;color:#0E1A44;font-weight:800;font-size:17px;text-decoration:none;border:3px solid #0E1A44;box-shadow:0 10px 24px rgba(0,0,0,.25);transform:translateY(140%)}
+.tt-sticky.is-on{transform:none}
+@media (max-width:860px){.tt-sticky{display:flex}.tt-badge{right:6%;top:6%}.tt-marquee{margin-top:-10px}}
+@media (prefers-reduced-motion:reduce){
+ .tt-marquee-track,.tt-badge-ring,.tt-specks i,.tt-instage img{animation:none!important}
+ .hx-photo.tt-tubstage>img.tt-tub{animation:none!important}
+ .js-motion .tt-line>.hx-num,.js-motion .tt-badge{animation:none;transform:none;opacity:1}
+ .js-motion .tt-rv{opacity:1;transform:none;transition:none}
+ html{scroll-behavior:auto}
+}
+
+.tt-namestage{background:radial-gradient(55% 55% at 50% 48%,rgba(212,242,58,.18),rgba(212,242,58,0) 70%),#13225A;box-shadow:14px 14px 0 #D4F23A}
+.tt-nametag{position:absolute;z-index:2;left:50%;top:56%;transform:translate(-8%,-50%) rotate(-6deg);display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 20px 12px;background:#D4F23A;color:#0E1A44;border:3px solid #0E1A44;border-radius:16px;box-shadow:6px 6px 0 #F6F1E6}
+.tt-nametag b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1}
+.tt-nametag span{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.tt-nametag small{font-size:13px;font-weight:600}
+</style>
 </head>
 <body>
 <div id="top" style="background: #FFFFFF; color: #0E1A44; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 18px; line-height: 28px; min-height: 100vh">
 
+<div class="tt-progress" aria-hidden="true"><span id="ttProg"></span></div>
 <div class="tt-ann">Coming soon. Not yet for sale. The first 500 tubs will have your dog's name on them.</div>
 <header class="tt-hd">
 <div class="tt-hd-in">
@@ -176,7 +260,7 @@ fbq('init',id);fbq('track','PageView');})();
 
 <section class="hx hb" aria-label="Tummy Theory waitlist">
 <div class="hb-grid" style="max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box"><div class="hb-copy"><span class="hx-tag">Made for big dogs</span>
-<h1><span class="hx-num" style="color:#FFFFFF;font-size:clamp(56px,6.9vw,100px)">One scoop.</span><span class="hx-num" style="font-size:clamp(56px,6.9vw,100px)">Big dog dose.</span></h1>
+<h1 class="tt-h1"><span class="tt-line"><span class="hx-num" style="color:#FFFFFF;font-size:clamp(56px,6.9vw,100px)">One scoop.</span></span><span class="tt-line"><span class="hx-num" style="font-size:clamp(56px,6.9vw,100px)">Big dog dose.</span></span></h1>
 <p class="hx-body">Daily gut and joint support, made for big dogs.</p>
 <div class="tt-form-wrap">
 <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 520px">
@@ -193,10 +277,11 @@ fbq('init',id);fbq('track','PageView');})();
 <div role="status" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 24px; background: #D4F23A; color: #0E1A44; border-radius: 9999px; font-size: 17px; font-weight: 700">You're on the list. Check your email.</div>
 <div class="tt-qs"><div class="tt-qhead">Optional: 3 quick taps so we can make it right for your dog.</div><div class="tt-qrow" role="group" aria-label="How big is your dog?"><div class="tt-qlabel">How big is your dog?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="dog_size" data-a="under_50" aria-pressed="false">Under 50 lb</button><button type="button" class="tt-chip" data-q="dog_size" data-a="50_89" aria-pressed="false">50 to 89 lb</button><button type="button" class="tt-chip" data-q="dog_size" data-a="90_plus" aria-pressed="false">90 lb plus</button><button type="button" class="tt-chip" data-q="dog_size" data-a="two_plus" aria-pressed="false">More than one dog</button></div></div><div class="tt-qrow" role="group" aria-label="What do they get now for gut or joints?"><div class="tt-qlabel">What do they get now for gut or joints?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="current_product" data-a="nothing" aria-pressed="false">Nothing yet</button><button type="button" class="tt-chip" data-q="current_product" data-a="joint_chew" aria-pressed="false">A joint chew</button><button type="button" class="tt-chip" data-q="current_product" data-a="probiotic" aria-pressed="false">A probiotic</button><button type="button" class="tt-chip" data-q="current_product" data-a="both" aria-pressed="false">Both</button></div></div><div class="tt-qrow" role="group" aria-label="What matters most to you?"><div class="tt-qlabel">What matters most to you?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="top_reason" data-a="dose" aria-pressed="false">A real dose</button><button type="button" class="tt-chip" data-q="top_reason" data-a="ingredients" aria-pressed="false">Simple ingredients</button><button type="button" class="tt-chip" data-q="top_reason" data-a="taste" aria-pressed="false">They actually eat it</button><button type="button" class="tt-chip" data-q="top_reason" data-a="price" aria-pressed="false">Price</button></div></div><div class="tt-qthanks" role="status" hidden>Thank you. That helps a lot.</div></div>
 </div>
-<div class="hx-m hx-mstrip-d"><ul class="tt-ben" aria-label="Benefits"><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="9" rx="4.2" ry="3" transform="rotate(-30 9 9)"/><ellipse cx="16" cy="16.5" rx="4.2" ry="3" transform="rotate(-30 16 16.5)"/><circle cx="17.5" cy="6.5" r="1.6"/><circle cx="6.5" cy="17.5" r="1.6"/></svg></span><div><em>GUT</em><strong>10 BILLION</strong><span>live cultures in every scoop for healthy digestion</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg></span><div><em>JOINT</em><strong>2,000 MG</strong><span>green lipped mussel in every scoop for healthy joints</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 7 0 0 1-18 0Z"/><path d="M8 8.5c.8-1.5 2.4-1.5 3.2-.4M13 8c.8-1.5 2.5-1.4 3.2 0"/><path d="M9 21h6"/></svg></span><div><em>TASTE</em><strong>REAL LIVER</strong><span>so they eat it every day</span></div></li></ul></div></div><div class="hx-photo hb-photo tt-tubstage"><img class="tt-tub" src="img/tub-hero.webp" width="760" height="1246" fetchpriority="high" alt="A white Tummy Theory tub with a navy label: 10 billion cultures for gut, 2,000 mg green lipped mussel for joints"></div></div>
+<div class="hx-m hx-mstrip-d"><ul class="tt-ben" aria-label="Benefits"><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="9" rx="4.2" ry="3" transform="rotate(-30 9 9)"/><ellipse cx="16" cy="16.5" rx="4.2" ry="3" transform="rotate(-30 16 16.5)"/><circle cx="17.5" cy="6.5" r="1.6"/><circle cx="6.5" cy="17.5" r="1.6"/></svg></span><div><em>GUT</em><strong>10 BILLION</strong><span>live cultures in every scoop for healthy digestion</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg></span><div><em>JOINT</em><strong>2,000 MG</strong><span>green lipped mussel in every scoop for healthy joints</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 7 0 0 1-18 0Z"/><path d="M8 8.5c.8-1.5 2.4-1.5 3.2-.4M13 8c.8-1.5 2.5-1.4 3.2 0"/><path d="M9 21h6"/></svg></span><div><em>TASTE</em><strong>REAL LIVER</strong><span>so they eat it every day</span></div></li></ul></div></div><div class="hx-photo hb-photo tt-tubstage"><div class="tt-specks" aria-hidden="true"><i style="--x:14%;--y:22%;--s:6px;--d:0s;--p:-0.1"></i><i style="--x:82%;--y:16%;--s:4px;--d:1.2s;--p:-0.18"></i><i style="--x:20%;--y:70%;--s:5px;--d:2.1s;--p:-0.06"></i><i style="--x:88%;--y:62%;--s:7px;--d:0.6s;--p:-0.14"></i><i style="--x:66%;--y:84%;--s:4px;--d:1.7s;--p:-0.22"></i><i style="--x:36%;--y:10%;--s:3px;--d:2.6s;--p:-0.12"></i><i style="--x:8%;--y:46%;--s:4px;--d:0.9s;--p:-0.2"></i><i style="--x:92%;--y:38%;--s:3px;--d:2.2s;--p:-0.08"></i><i style="--x:54%;--y:92%;--s:5px;--d:1.4s;--p:-0.16"></i><i style="--x:74%;--y:6%;--s:5px;--d:0.3s;--p:-0.1"></i></div><svg class="tt-badge" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#D4F23A"/><path id="ttBadgePath" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0" fill="none"/><g class="tt-badge-ring"><text font-family="Schibsted Grotesk, sans-serif" font-size="17" font-weight="800" letter-spacing="2" fill="#0E1A44"><textPath href="#ttBadgePath" textLength="446">ONE SCOOP A DAY ✦ MADE FOR BIG DOGS ✦ </textPath></text></g><circle cx="100" cy="100" r="44" fill="#0E1A44"/><text x="100" y="104" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="46" fill="#D4F23A">1</text><text x="100" y="126" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="12" font-weight="800" letter-spacing="2" fill="#FFFFFF">SCOOP</text></svg><img class="tt-tub" src="img/tub-hero.webp" width="760" height="1246" fetchpriority="high" alt="A white Tummy Theory tub with a navy label: 10 billion cultures for gut, 2,000 mg green lipped mussel for joints"></div></div>
 <div style="max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box"><div class="hb-strip hx-d"><ul class="tt-ben" aria-label="Benefits"><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="9" rx="4.2" ry="3" transform="rotate(-30 9 9)"/><ellipse cx="16" cy="16.5" rx="4.2" ry="3" transform="rotate(-30 16 16.5)"/><circle cx="17.5" cy="6.5" r="1.6"/><circle cx="6.5" cy="17.5" r="1.6"/></svg></span><div><em>GUT</em><strong>10 BILLION</strong><span>live cultures in every scoop for healthy digestion</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg></span><div><em>JOINT</em><strong>2,000 MG</strong><span>green lipped mussel in every scoop for healthy joints</span></div></li><li><span class="tt-ben-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 7 0 0 1-18 0Z"/><path d="M8 8.5c.8-1.5 2.4-1.5 3.2-.4M13 8c.8-1.5 2.5-1.4 3.2 0"/><path d="M9 21h6"/></svg></span><div><em>TASTE</em><strong>REAL LIVER</strong><span>so they eat it every day</span></div></li></ul></div></div>
 </section>
 
+<div class="tt-marquee" aria-hidden="true"><div class="tt-marquee-track"><span>Gut + joint</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>10 billion live cultures</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>2,000 mg green lipped mussel</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>One scoop a day</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Real liver</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Made for big dogs</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Made in Canada</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Gut + joint</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>10 billion live cultures</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>2,000 mg green lipped mussel</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>One scoop a day</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Real liver</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Made for big dogs</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg><span>Made in Canada</span><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg></div></div>
 <!-- TT POUR PHOTO: scroll animation, start -->
 <style>
 .tpp{position:relative;height:300vh;background:#0E1A44}
@@ -367,52 +452,55 @@ fbq('init',id);fbq('track','PageView');})();
 
 
 
-<section style="background: #FFFFFF">
+<div class="tt-wave" aria-hidden="true" style="--wa:#0E1A44;--wb:#F6F1E6;--wc:#D4F23A"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
+<section class="tt-sec tt-lime">
 <div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 112px; padding-bottom: 112px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 64px">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 800; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.03em; color: #0E1A44">Why big dogs?</h2>
-<p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 30px; color: #4B5470">More dog. More gut. More joint. One scoop covers it.</p>
+<p class="tt-eyebrow"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>Why big dogs</p>
+<h2 style="margin: 0; font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(46px, 5.8vw, 86px); line-height: .96; letter-spacing: .005em; text-transform: uppercase; color: #0E1A44">More dog. More gut. More joint.</h2>
+<p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 30px; color: #0E1A44">A big dog needs a big dog dose. One scoop covers it.</p>
 </div>
-<div style="flex: 1.5 1 560px; min-width: 0; border-radius: 32px; overflow: hidden; aspect-ratio: 16 / 10">
+<div style="flex: 1.5 1 560px; min-width: 0; border-radius: 32px; overflow: hidden; aspect-ratio: 16 / 10; box-shadow: 14px 14px 0 #0E1A44">
 <img loading="lazy" src="img/e696f290b8c1c5de8ecb722e6ed18064.webp" alt="A German shepherd, a black Labrador and a Great Dane sit side by side" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
 </div>
 </div>
 </section>
 
-<section style="background: #F2F2EF">
+<div class="tt-wave" aria-hidden="true" style="--wa:#D4F23A;--wb:#F6F1E6;--wc:#0E1A44"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
+<section class="tt-sec tt-navy">
 <div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 112px; padding-bottom: 112px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
-<div style="flex: 1 1 420px; min-width: 0; background: #EDF0F5; border-radius: 32px; aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9%; overflow: hidden">
-<div style="text-align:center;color:#0E1A44;padding:0 8%"><div style="font-family:'Anton',Impact,sans-serif;font-size:clamp(56px,7vw,88px);line-height:1.05">GUT +<br>JOINT</div><div style="font-size:18px;font-weight:700;margin-top:14px">Tub image coming</div></div>
-</div>
+<div class="tt-instage" style="flex: 1 1 420px; min-width: 0"><div class="tt-specks" aria-hidden="true"><i style="--x:14%;--y:22%;--s:6px;--d:0s;--p:-0.1"></i><i style="--x:82%;--y:16%;--s:4px;--d:1.2s;--p:-0.18"></i><i style="--x:20%;--y:70%;--s:5px;--d:2.1s;--p:-0.06"></i><i style="--x:88%;--y:62%;--s:7px;--d:0.6s;--p:-0.14"></i><i style="--x:66%;--y:84%;--s:4px;--d:1.7s;--p:-0.22"></i><i style="--x:36%;--y:10%;--s:3px;--d:2.6s;--p:-0.12"></i><i style="--x:8%;--y:46%;--s:4px;--d:0.9s;--p:-0.2"></i><i style="--x:92%;--y:38%;--s:3px;--d:2.2s;--p:-0.08"></i><i style="--x:54%;--y:92%;--s:5px;--d:1.4s;--p:-0.16"></i><i style="--x:74%;--y:6%;--s:5px;--d:0.3s;--p:-0.1"></i></div><img loading="lazy" src="img/tub-hero.webp" width="760" height="1246" alt="A white Tummy Theory tub with a navy label"><span class="tt-sticker tt-sticker-a">10 BILLION<small>for gut</small></span><span class="tt-sticker tt-sticker-b">2,000 MG<small>for joints</small></span></div>
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<h2 style="margin: 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 800; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.03em; color: #0E1A44">What's in it</h2>
-<p style="margin: 0; max-width: 480px; font-size: 19px; line-height: 30px; color: #4B5470">Fewer ingredients. Bigger doses.</p>
-<div style="display: flex; flex-direction: column; border-bottom: 1px solid #D9DEE8">
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 26px 0; border-top: 1px solid #D9DEE8">
-<div style="font-size: 15px; line-height: 22px; font-weight: 700; color: #4B5470">For the joints</div>
-<div style="font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: -0.01em; color: #0E1A44">Green lipped mussel</div>
-<div style="font-size: 17px; line-height: 27px; color: #4B5470; max-width: 520px">From New Zealand. 2,000 mg a scoop for healthy joints.</div></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 26px 0; border-top: 1px solid #D9DEE8">
-<div style="font-size: 15px; line-height: 22px; font-weight: 700; color: #4B5470">For the gut</div>
-<div style="font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: -0.01em; color: #0E1A44"><em>Enterococcus faecium</em></div>
-<div style="font-size: 17px; line-height: 27px; color: #4B5470; max-width: 520px">One named strain. 10 billion live cultures a scoop for healthy digestion.</div></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 26px 0; border-top: 1px solid #D9DEE8">
-<div style="font-size: 15px; line-height: 22px; font-weight: 700; color: #4B5470">The fibre that feeds it</div>
-<div style="font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: -0.01em; color: #0E1A44">FOS (fructooligosaccharides)</div>
-<div style="font-size: 17px; line-height: 27px; color: #4B5470; max-width: 520px">Prebiotic fibre from chicory root. It feeds the good bacteria.</div></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 26px 0; border-top: 1px solid #D9DEE8">
-<div style="font-size: 15px; line-height: 22px; font-weight: 700; color: #4B5470">The reason they eat it</div>
-<div style="font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: -0.01em; color: #0E1A44">Liver</div>
-<div style="font-size: 17px; line-height: 27px; color: #4B5470; max-width: 520px">First ingredient. It only works if it ends up in the tummy.</div></div>
+<p class="tt-eyebrow"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>What's in it</p>
+<h2 style="margin: 0; font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(46px, 5.8vw, 86px); line-height: .96; letter-spacing: .005em; text-transform: uppercase; color: #FFFFFF">Fewer ingredients. Bigger doses.</h2>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid rgba(255,255,255,.16)">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,.16)">
+<div style="font-size: 13px; line-height: 20px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #D4F23A">For the joints</div>
+<div style="font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: -0.01em; color: #FFFFFF">Green lipped mussel</div>
+<div style="font-size: 17px; line-height: 27px; color: rgba(255,255,255,.74); max-width: 520px">From New Zealand. 2,000 mg a scoop for healthy joints.</div></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,.16)">
+<div style="font-size: 13px; line-height: 20px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #D4F23A">For the gut</div>
+<div style="font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: -0.01em; color: #FFFFFF"><em>Enterococcus faecium</em></div>
+<div style="font-size: 17px; line-height: 27px; color: rgba(255,255,255,.74); max-width: 520px">One named strain. 10 billion live cultures a scoop for healthy digestion.</div></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,.16)">
+<div style="font-size: 13px; line-height: 20px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #D4F23A">The fibre that feeds it</div>
+<div style="font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: -0.01em; color: #FFFFFF">FOS (fructooligosaccharides)</div>
+<div style="font-size: 17px; line-height: 27px; color: rgba(255,255,255,.74); max-width: 520px">Prebiotic fibre from chicory root. It feeds the good bacteria.</div></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,.16)">
+<div style="font-size: 13px; line-height: 20px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #D4F23A">The reason they eat it</div>
+<div style="font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: -0.01em; color: #FFFFFF">Liver</div>
+<div style="font-size: 17px; line-height: 27px; color: rgba(255,255,255,.74); max-width: 520px">First ingredient. It only works if it ends up in the tummy.</div></div>
 </div>
 </div>
 </div>
 </section>
 
-<section style="background: #FFFFFF">
+<div class="tt-wave" aria-hidden="true" style="--wa:#0E1A44;--wb:#D4F23A;--wc:#F6F1E6"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
+<section class="tt-sec tt-bone">
 <div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 112px; padding-bottom: 112px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 72px">
-<div style="flex: 1 1 360px; min-width: 0; max-width: 500px; border-radius: 32px; overflow: hidden; aspect-ratio: 4 / 5">
+<div style="flex: 1 1 360px; min-width: 0; max-width: 500px; border-radius: 32px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: -14px 14px 0 #D4F23A">
 <img loading="lazy" src="img/543b5e122335fd49a649ec854ac81ea1.webp" alt="A golden retriever rests on a pale wood floor beside a white bowl" style="width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%">
 </div>
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<h2 style="margin: 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 800; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.03em; color: #0E1A44">Why I made it</h2>
+<p class="tt-eyebrow"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>From the founder</p>
+<h2 style="margin: 0; font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(46px, 5.8vw, 86px); line-height: .96; letter-spacing: .005em; text-transform: uppercase; color: #0E1A44">Why I made it</h2>
 <p style="margin: 0; max-width: 540px; font-size: 25px; line-height: 35px; font-weight: 700; letter-spacing: -0.01em; color: #0E1A44">I spent years building pet products at one of the world's biggest pet food companies. I helped bring one of Canada's best known vet probiotics to market.</p>
 <p style="margin: 0; max-width: 540px; font-size: 25px; line-height: 35px; font-weight: 700; letter-spacing: -0.01em; color: #0E1A44">A big dog has a lot more gut than a small one. But most daily supplements give a 90 pound dog a small dog's dose. That never sat right with me.</p>
 <p style="margin: 0; max-width: 540px; font-size: 25px; line-height: 35px; font-weight: 700; letter-spacing: -0.01em; color: #0E1A44">So I made one for big dogs. One scoop a day. 10 billion live cultures, lab tested before we sell. Green lipped mussel for joints. Liver first, so they actually eat it.</p>
@@ -425,11 +513,12 @@ fbq('init',id);fbq('track','PageView');})();
 </div>
 </section>
 
-<section id="offer" style="background: #0E1A44; color: #FFFFFF">
+<div class="tt-wave" aria-hidden="true" style="--wa:#F6F1E6;--wb:#D4F23A;--wc:#0E1A44"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
+<section id="offer" class="tt-sec tt-navy" style="color: #FFFFFF">
 <div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 104px; padding-bottom: 104px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<div aria-hidden="true" style="width: 56px; height: 6px; border-radius: 3px; background: #D4F23A"></div>
-<h2 style="margin: 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 800; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.03em; color: #FFFFFF; max-width: 560px">Your dog's name on the tub.</h2>
+<p class="tt-eyebrow"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>Founding 500</p>
+<h2 style="margin: 0; font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(46px, 5.8vw, 86px); line-height: .96; letter-spacing: .005em; text-transform: uppercase; color: #FFFFFF; max-width: 560px">Your dog's name on the tub.</h2>
 <p style="margin: 0; max-width: 460px; font-size: 20px; line-height: 30px; color: rgba(255,255,255,0.82)">The first 500 tubs carry your dog's name and founding number. First batch early 2027.</p>
 <div class="tt-form-wrap">
 <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 520px">
@@ -447,52 +536,53 @@ fbq('init',id);fbq('track','PageView');})();
 <div class="tt-qs"><div class="tt-qhead">Optional: 3 quick taps so we can make it right for your dog.</div><div class="tt-qrow" role="group" aria-label="How big is your dog?"><div class="tt-qlabel">How big is your dog?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="dog_size" data-a="under_50" aria-pressed="false">Under 50 lb</button><button type="button" class="tt-chip" data-q="dog_size" data-a="50_89" aria-pressed="false">50 to 89 lb</button><button type="button" class="tt-chip" data-q="dog_size" data-a="90_plus" aria-pressed="false">90 lb plus</button><button type="button" class="tt-chip" data-q="dog_size" data-a="two_plus" aria-pressed="false">More than one dog</button></div></div><div class="tt-qrow" role="group" aria-label="What do they get now for gut or joints?"><div class="tt-qlabel">What do they get now for gut or joints?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="current_product" data-a="nothing" aria-pressed="false">Nothing yet</button><button type="button" class="tt-chip" data-q="current_product" data-a="joint_chew" aria-pressed="false">A joint chew</button><button type="button" class="tt-chip" data-q="current_product" data-a="probiotic" aria-pressed="false">A probiotic</button><button type="button" class="tt-chip" data-q="current_product" data-a="both" aria-pressed="false">Both</button></div></div><div class="tt-qrow" role="group" aria-label="What matters most to you?"><div class="tt-qlabel">What matters most to you?</div><div class="tt-chips"><button type="button" class="tt-chip" data-q="top_reason" data-a="dose" aria-pressed="false">A real dose</button><button type="button" class="tt-chip" data-q="top_reason" data-a="ingredients" aria-pressed="false">Simple ingredients</button><button type="button" class="tt-chip" data-q="top_reason" data-a="taste" aria-pressed="false">They actually eat it</button><button type="button" class="tt-chip" data-q="top_reason" data-a="price" aria-pressed="false">Price</button></div></div><div class="tt-qthanks" role="status" hidden>Thank you. That helps a lot.</div></div>
 </div>
 </div>
-<div style="flex: 1 1 460px; min-width: 0; max-width: 560px; border-radius: 32px; overflow: hidden; aspect-ratio: 800 / 820; background: #EDF0F5">
-<img loading="lazy" src="img/f8455bf51af02a987ff2c908ff649541.webp" alt="A Tummy Theory box with a lime label printed with the name Maple, Founding Dog, number 127 of 500" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%">
-</div>
+<div class="tt-instage tt-namestage" style="flex: 1 1 460px; min-width: 0; max-width: 560px"><img loading="lazy" src="img/tub-hero.webp" width="760" height="1246" alt="A Tummy Theory tub with a lime name tag that reads Maple, Founding Dog, number 127 of 500"><span class="tt-nametag" aria-hidden="true"><b>MAPLE</b><span>Founding Dog</span><small>No. 127 of 500</small></span></div>
 </div>
 </section>
 
-<section style="background: #FFFFFF">
+<div class="tt-wave" aria-hidden="true" style="--wa:#0E1A44;--wb:#D4F23A;--wc:#F6F1E6"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
+<section class="tt-sec tt-bone">
 <div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 112px; padding-bottom: 112px; display: flex; flex-wrap: wrap; gap: 48px 64px">
-<h2 style="margin: 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 800; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.03em; color: #0E1A44; flex: 1 1 300px">Questions</h2>
+<div style="flex: 1 1 300px"><p class="tt-eyebrow"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>Questions</p>
+<h2 style="margin: 0; font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(46px, 5.8vw, 86px); line-height: .96; letter-spacing: .005em; text-transform: uppercase; color: #0E1A44">Good to know.</h2></div>
 <div style="flex: 2 1 560px; min-width: 0">
-<details style="border-top: 1px solid #D9DEE8; padding: 4px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">When does it ship?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #EDF0F5; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+<details style="border-top: 1px solid rgba(14,26,68,.16); padding: 4px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">When does it ship?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #D4F23A; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
 <p style="margin: 0 0 24px; max-width: 620px; font-size: 18px; line-height: 28px; color: #4B5470">Early 2027. We'll email you when it's ready.</p>
 </details>
-<details style="border-top: 1px solid #D9DEE8; padding: 4px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">Is it a powder or a chew?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #EDF0F5; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+<details style="border-top: 1px solid rgba(14,26,68,.16); padding: 4px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">Is it a powder or a chew?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #D4F23A; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
 <p style="margin: 0 0 24px; max-width: 620px; font-size: 18px; line-height: 28px; color: #4B5470">A powder in a tub. One scoop a day on their food. 20 to 49 lb? Half a scoop.</p>
 </details>
-<details style="border-top: 1px solid #D9DEE8; padding: 4px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">What do I get for joining?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #EDF0F5; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+<details style="border-top: 1px solid rgba(14,26,68,.16); padding: 4px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">What do I get for joining?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #D4F23A; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
 <p style="margin: 0 0 24px; max-width: 620px; font-size: 18px; line-height: 28px; color: #4B5470">First pick of the first batch. The first 500 get their dog's name on the tub. No payment now.</p>
 </details>
-<details style="border-top: 1px solid #D9DEE8; padding: 4px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">How does my dog's name get on the tub?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #EDF0F5; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+<details style="border-top: 1px solid rgba(14,26,68,.16); padding: 4px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">How does my dog's name get on the tub?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #D4F23A; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
 <p style="margin: 0 0 24px; max-width: 620px; font-size: 18px; line-height: 28px; color: #4B5470">You add it when you order. Each one is labelled by hand.</p>
 </details>
-<details style="border-top: 1px solid #D9DEE8; padding: 4px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">What's in it?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #EDF0F5; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+<details style="border-top: 1px solid rgba(14,26,68,.16); padding: 4px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">What's in it?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #D4F23A; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
 <p style="margin: 0 0 24px; max-width: 620px; font-size: 18px; line-height: 28px; color: #4B5470">Liver, green lipped mussel, FOS fibre, glucosamine and one probiotic (<em>Enterococcus faecium</em>). Liver is first, so it gets eaten.</p>
 </details>
-<details style="border-top: 1px solid #D9DEE8; padding: 4px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">Why big dogs?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #EDF0F5; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+<details style="border-top: 1px solid rgba(14,26,68,.16); padding: 4px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">Why big dogs?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #D4F23A; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
 <p style="margin: 0 0 24px; max-width: 620px; font-size: 18px; line-height: 28px; color: #4B5470">More dog. More gut. More joint. One scoop covers it.</p>
 </details>
-<div style="border-top: 1px solid #D9DEE8"></div>
+<div style="border-top: 1px solid rgba(14,26,68,.16)"></div>
 </div>
 </div>
 </section>
 
-<footer style="background: #F2F2EF">
+<div class="tt-wave" aria-hidden="true" style="--wa:#F6F1E6;--wb:#D4F23A;--wc:#0E1A44"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
+<footer class="tt-foot">
 <div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-family: 'Anton', Impact, sans-serif; font-size: 32px; line-height: 1; letter-spacing: 0.01em; color: #0E1A44">TUMMY THEORY</div><div style="font-size: 13px; line-height: 18px; font-weight: 500; color: #0E1A44; opacity: 0.8">Daily gut and joint support</div></div>
-<div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4B5470; max-width: 560px">
+<div><a class="tt-logo tt-logo-lg" href="#top" aria-label="Tummy Theory, back to top"><span>TUMMY</span><span class="tt-logo-b">THEORY<sup>TM</sup></span></a><div class="tt-foot-line">Daily gut and joint support. Made for big dogs.</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: rgba(255,255,255,.72); max-width: 560px">
 <div>Coming soon. Not yet for sale. Unsubscribe anytime.</div>
 <div>Made in Ontario, Canada</div>
-<div>Follow us: <a href="https://www.instagram.com/tummytheoryco/" target="_blank" rel="noopener" style="color: #0E1A44; font-weight: 600">Instagram</a> &middot; <a href="https://www.tiktok.com/@tummytheoryco" target="_blank" rel="noopener" style="color: #0E1A44; font-weight: 600">TikTok</a> &middot; <a href="https://www.facebook.com/tummytheoryco" target="_blank" rel="noopener" style="color: #0E1A44; font-weight: 600">Facebook</a> @tummytheoryco</div>
+<div>Follow us: <a href="https://www.instagram.com/tummytheoryco/" target="_blank" rel="noopener" style="color: #D4F23A; font-weight: 700">Instagram</a> &middot; <a href="https://www.tiktok.com/@tummytheoryco" target="_blank" rel="noopener" style="color: #D4F23A; font-weight: 700">TikTok</a> &middot; <a href="https://www.facebook.com/tummytheoryco" target="_blank" rel="noopener" style="color: #D4F23A; font-weight: 700">Facebook</a> @tummytheoryco</div>
 </div>
 </div>
 </footer>
@@ -553,5 +643,7 @@ fbq('init',id);fbq('track','PageView');})();
   document.querySelectorAll('.tt-form-wrap input[type=email]').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();i.closest('.tt-form-wrap').querySelector('[data-join]').click();}});});
 })();
 </script>
+<a class="tt-sticky" id="ttSticky" href="#offer">Join the list</a>
+<script src="js/motion.js" defer></script>
 </body>
 </html>

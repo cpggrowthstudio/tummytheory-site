@@ -1,0 +1,81 @@
+/* Tummy Theory site motion: reveal on scroll, progress bar, header hide, sticky CTA, count up, speck parallax. */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var doc = document.documentElement;
+
+  // Reveal on scroll
+  var sel = '.tt-sec h2, .tt-sec .tt-eyebrow, .tt-sec p, .tt-sec img, .tt-sec details, .tt-sec .tt-sticker, .tt-ben li, #offer .tt-form-wrap, .tt-foot .tt-logo';
+  var els = [].slice.call(document.querySelectorAll(sel));
+  if (!reduce && 'IntersectionObserver' in window) {
+    els.forEach(function (el) {
+      el.classList.add('tt-rv');
+      var sib = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty('--rd', Math.min(sib, 5) * 0.07 + 's');
+    });
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  // Count up the big numbers on the benefit cards
+  function countUp(el) {
+    var txt = el.textContent, m = txt.match(/^([\d,]+)(.*)$/);
+    if (!m) return;
+    var end = parseInt(m[1].replace(/,/g, ''), 10), rest = m[2], t0 = null, dur = 1200;
+    function fmt(n) { return n.toLocaleString('en-CA'); }
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(end * e)) + rest;
+      if (k < 1) requestAnimationFrame(step); else el.textContent = txt;
+    }
+    requestAnimationFrame(step);
+  }
+  if (!reduce && 'IntersectionObserver' in window) {
+    var seen = new WeakSet();
+    var cio = new IntersectionObserver(function (ents) {
+      ents.forEach(function (e) {
+        if (e.isIntersecting && !seen.has(e.target)) { seen.add(e.target); countUp(e.target); }
+      });
+    }, { threshold: 0.6 });
+    [].forEach.call(document.querySelectorAll('.tt-ben strong'), function (s) {
+      if (s.offsetParent !== null) cio.observe(s);
+    });
+  }
+
+  // Scroll driven bits
+  var bar = document.getElementById('ttProg');
+  var hd = document.querySelector('.tt-hd');
+  var sticky = document.getElementById('ttSticky');
+  var offer = document.getElementById('offer');
+  var hero = document.querySelector('.hb');
+  var specks = [].slice.call(document.querySelectorAll('.tt-specks i'));
+  var lastY = window.scrollY, ticking = false;
+  function onScroll() {
+    var y = window.scrollY, h = doc.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
+    if (hd) {
+      if (y > lastY + 4 && y > 160) hd.classList.add('is-hidden');
+      else if (y < lastY - 4 || y < 160) hd.classList.remove('is-hidden');
+    }
+    if (sticky && hero && offer) {
+      var heroGone = hero.getBoundingClientRect().bottom < 0;
+      var o = offer.getBoundingClientRect();
+      var offerIn = o.top < window.innerHeight && o.bottom > 0;
+      sticky.classList.toggle('is-on', heroGone && !offerIn);
+    }
+    if (!reduce) specks.forEach(function (s) {
+      var p = parseFloat(s.style.getPropertyValue('--p')) || -0.1;
+      var r = s.parentElement.getBoundingClientRect();
+      s.style.setProperty('--py', ((r.top + r.height / 2 - window.innerHeight / 2) * p).toFixed(1));
+    });
+    lastY = y; ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+})();

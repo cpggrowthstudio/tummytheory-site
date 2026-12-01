@@ -89,7 +89,7 @@
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
-    var n = W < 700 ? 70 : 140;
+    var n = W < 700 ? 22 : 45;
     P = [];
     for (var i = 0; i < n; i++) P.push(mk(Math.random() * H));
   }
@@ -104,6 +104,8 @@
     if (!run) return;
     var dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
     x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+    var fade = Math.max(0, 1 - scrollY / (innerHeight * .9)); c.style.opacity = fade.toFixed(3);
+    if (fade <= 0) { dsy = 0; requestAnimationFrame(frame); return; }
     for (var i = 0; i < P.length; i++) {
       var p = P[i];
       p.y += p.v * dt - dsy * (.08 + p.d * .25);  // drifts down, parallax with scroll

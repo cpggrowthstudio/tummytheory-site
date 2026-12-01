@@ -67,11 +67,14 @@
       var offerIn = o.top < window.innerHeight && o.bottom > 0;
       sticky.classList.toggle('is-on', heroGone && !offerIn);
     }
-    if (!reduce) specks.forEach(function (s) {
-      var p = parseFloat(s.style.getPropertyValue('--p')) || -0.1;
-      var r = s.parentElement.getBoundingClientRect();
-      s.style.setProperty('--py', ((r.top + r.height / 2 - window.innerHeight / 2) * p).toFixed(1));
-    });
+    if (!reduce && specks.length) {   // read every position first, then write, so the browser lays out once
+      var vh = window.innerHeight, vals = specks.map(function (s) {
+        var r = s.parentElement.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return null;
+        return ((r.top + r.height / 2 - vh / 2) * (parseFloat(s.style.getPropertyValue('--p')) || -0.1)).toFixed(1);
+      });
+      specks.forEach(function (s, i) { if (vals[i] !== null) s.style.setProperty('--py', vals[i]); });
+    }
     lastY = y; ticking = false;
   }
   window.addEventListener('scroll', function () {
@@ -85,9 +88,9 @@
   var c = document.getElementById('ttDrift');
   if (!c || document.documentElement.classList.contains('tt-calm')) return;
   var x = c.getContext('2d'), W = 0, H = 0, dpr = 1, P = [], last = 0, run = true;
-  var COL = ['226,196,150', '205,170,120', '240,222,190', '190,150,100'];
+  var COL = ['250,244,232', '242,232,214', '255,255,255', '236,224,204'];
   function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    dpr = 1; W = innerWidth; H = innerHeight;   // tiny soft specks do not need retina pixels
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     var n = W < 700 ? 42 : 84;
     P = [];
@@ -102,6 +105,7 @@
   addEventListener('scroll', function () { dsy += scrollY - sy; sy = scrollY; }, { passive: true });
   function frame(ts) {
     if (!run) return;
+    if (last && ts - last < 30) { requestAnimationFrame(frame); return; }   // 30 fps is plenty for slow drift
     var dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
     x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
     for (var i = 0; i < P.length; i++) {
@@ -113,7 +117,7 @@
       if (p.y < -10) { p.y = H + 8; }
       x.globalAlpha = p.a * (.7 + .3 * Math.sin(p.sw * 2));
       x.fillStyle = 'rgb(' + p.c + ')';
-      if (p.blur) { x.shadowColor = 'rgba(' + p.c + ',.8)'; x.shadowBlur = 10; } else x.shadowBlur = 0;
+      
       x.beginPath(); x.arc(px, p.y, p.r, 0, 6.283); x.fill();
     }
     dsy = 0;
@@ -136,14 +140,26 @@
   Object.keys(src).forEach(function (k) {
     var im = new Image(); im.onload = function () { if (--left === 0) start(); }; im.src = 'img/jar/' + src[k]; I[k] = im;
   });
-  var band = document.createElement('canvas'), bx = band.getContext('2d');
+  var still = box.querySelector('img'), band = document.createElement('canvas'), bx = band.getContext('2d');
   function start() {
     cv.width = G.W; cv.height = G.H; band.width = G.W; band.height = G.H;
-    box.classList.add('is-live'); t0 = performance.now(); requestAnimationFrame(frame);
+    box.classList.add('is-live'); t0 = performance.now() - FADE; kick();
   }
+  var vis = true, lastDraw = 0, CYCLE = 48000, FADE = 2200, lastPhi = 99, lastOp = -1;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; kick(); }).observe(box);
+  var looping = false;
+  function kick() { if (!looping && run && vis && t0) { looping = true; requestAnimationFrame(frame); } }
   function frame(ts) {
-    if (!run) return;
-    var phi = 24 * Math.sin((ts - t0) / 1000 * (2 * Math.PI / 12));     // one sway every 12 s
+    if (!run || !vis) { looping = false; return; }
+    if (ts - lastDraw < 50) { requestAnimationFrame(frame); return; }
+    lastDraw = ts;
+    var k = ((ts - t0) % CYCLE) / CYCLE, e = k * k * (3 - 2 * k) * .25 + k * .75;   // steady, eased at the ends
+    var phi = -20 + 40 * e;                                               // one way: left to right, then fades back to the start
+    var fadeIn = Math.min(1, (ts - t0) % CYCLE / FADE), fadeOut = Math.min(1, (CYCLE - (ts - t0) % CYCLE) / FADE);
+    var op = Math.round(Math.min(fadeIn, fadeOut) * 50) / 50;
+    if (op !== lastOp) { cv.style.opacity = op; still.style.opacity = 1 - op; lastOp = op; }
+    if (Math.abs(phi - lastPhi) < .12) { requestAnimationFrame(frame); return; }   // only repaint when the label has really moved
+    lastPhi = phi;
     var off = (G.FWW - G.FW) / 2 + phi / 180 * G.FW, H = G.y1 - G.y0, lab = I.lab, sx = lab.naturalWidth / G.FWW, sy = lab.naturalHeight / H;
     bx.globalCompositeOperation = 'source-over'; bx.clearRect(0, 0, G.W, G.H);
     var a = Math.ceil(G.cx - G.r * .995), b = Math.floor(G.cx + G.r * .995);
@@ -158,5 +174,5 @@
     x.clearRect(0, 0, G.W, G.H); x.drawImage(I.base, 0, 0); x.drawImage(band, 0, 0);
     requestAnimationFrame(frame);
   }
-  document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) requestAnimationFrame(frame); });
+  document.addEventListener('visibilitychange', function () { run = !document.hidden; kick(); });
 })();

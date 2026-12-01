@@ -1,6 +1,6 @@
 /* Tummy Theory site motion: reveal on scroll, progress bar, header hide, sticky CTA, count up, speck parallax. */
 (function () {
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = document.documentElement.classList.contains('tt-calm'); // calm version for Reduce Motion visitors
   var doc = document.documentElement;
 
   // Reveal on scroll
@@ -83,7 +83,7 @@
 /* Site wide powder drift: fine specks falling slowly, like dust in space. */
 (function () {
   var c = document.getElementById('ttDrift');
-  if (!c || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  if (!c || document.documentElement.classList.contains('tt-calm')) return;
   var x = c.getContext('2d'), W = 0, H = 0, dpr = 1, P = [], last = 0, run = true;
   var COL = ['226,196,150', '205,170,120', '240,222,190', '190,150,100'];
   function size() {
@@ -129,7 +129,7 @@
 /* Hero jar: live cylinder wrap so the label turns smoothly, front only (about 24 degrees each way). */
 (function () {
   var box = document.getElementById('ttSpin');
-  if (!box || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  if (!box || document.documentElement.classList.contains('tt-calm')) return;
   var cv = box.querySelector('canvas'), x = cv.getContext('2d');
   var G = { W: 760, H: 1020, cx: 379.3, r: 315.74, y0: 287.79, y1: 924.85, K: 5.59, FW: 991.91, FWW: 1587 };
   var src = { base: 'jar-base.webp', lab: 'jar-label.webp', mul: 'jar-mul.png', scr: 'jar-scr.png' }, I = {}, left = 4, run = true, t0 = 0;

@@ -161,7 +161,7 @@ window.TT_CONFIG = {
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init',id);fbq('track','PageView');})();
 </script>
-<script>document.documentElement.classList.add("js-motion")</script>
+<script>document.documentElement.classList.add("js-motion");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches&&!window.TT_FULL_MOTION)document.documentElement.classList.add("tt-calm")</script>
 <style id="tt-motion-css">
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
@@ -230,13 +230,11 @@ html,body{overflow-x:clip}
 .tt-sticky{font-family:'Schibsted Grotesk',system-ui,sans-serif;position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:70;display:none;align-items:center;justify-content:center;min-height:54px;border-radius:9999px;background:#D4F23A;color:#0E1A44;font-weight:800;font-size:17px;text-decoration:none;border:3px solid #0E1A44;box-shadow:0 10px 24px rgba(0,0,0,.25);transform:translateY(140%)}
 .tt-sticky.is-on{transform:none}
 @media (max-width:860px){.tt-sticky{display:flex}.tt-badge{right:6%;top:6%}.tt-marquee{margin-top:-10px}}
-@media (prefers-reduced-motion:reduce){
- .tt-marquee-track,.tt-badge-ring,.tt-specks i,.tt-instage img{animation:none!important}
- .hx-photo.tt-tubstage>img.tt-tub{animation:none!important}
- .js-motion .tt-line>.hx-num,.js-motion .tt-badge{animation:none;transform:none;opacity:1}
- .js-motion .tt-rv{opacity:1;transform:none;transition:none}
- html{scroll-behavior:auto}
-}
+.tt-calm .tt-marquee-track,.tt-calm .tt-badge-ring,.tt-calm .tt-specks i,.tt-calm .tt-instage img{animation:none!important}
+.tt-calm .hx-photo.tt-tubstage>img.tt-tub{animation:none!important}
+.tt-calm.js-motion .tt-line>.hx-num,.tt-calm.js-motion .tt-badge{animation:none;transform:none;opacity:1}
+.tt-calm.js-motion .tt-rv{opacity:1;transform:none;transition:none}
+html.tt-calm{scroll-behavior:auto}
 
 .tt-namestage{background:radial-gradient(55% 55% at 50% 48%,rgba(212,242,58,.18),rgba(212,242,58,0) 70%),#13225A;box-shadow:14px 14px 0 #D4F23A}
 .tt-nametag{position:absolute;z-index:2;left:50%;top:56%;transform:translate(-8%,-50%) rotate(-6deg);display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 20px 12px;background:#D4F23A;color:#0E1A44;border:3px solid #0E1A44;border-radius:16px;box-shadow:6px 6px 0 #F6F1E6}
@@ -254,7 +252,7 @@ html,body{overflow-x:clip}
 .tt-card figcaption{position:absolute;left:-10px;bottom:22px;display:flex;flex-direction:column;gap:2px;padding:12px 18px;background:#D4F23A;color:#0E1A44;border:3px solid #0E1A44;border-radius:16px;font-size:13px;font-weight:700;transform:rotate(-4deg);box-shadow:5px 5px 0 #0E1A44}
 .tt-card figcaption b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:.01em}
 .tt-drift{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
-@media (prefers-reduced-motion:reduce){.tt-drift{display:none}}
+.tt-calm .tt-drift{display:none}
 .tt-wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
 .tt-h2{margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(46px,5.8vw,86px);line-height:.96;text-transform:uppercase;color:#0E1A44}
 .tt-lead{margin:0;font-size:20px;line-height:30px;color:#0E1A44;max-width:460px}
@@ -378,6 +376,24 @@ html,body{overflow-x:clip}
 [style*="box-shadow: 14px 14px 0"],[style*="box-shadow: -14px 14px 0"]{box-shadow:0 30px 70px rgba(14,26,68,.22)!important}
 .tt-ing-ph{border:0!important;box-shadow:0 16px 36px rgba(0,0,0,.3)}
 .tt-sec{scroll-margin-top:80px}
+
+/* Dec 1d comparison chart, one type scale */
+.tt-ct{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(14,26,68,.14)}
+.tt-cr{display:grid;grid-template-columns:1.35fr 1fr 1fr;align-items:stretch;border-top:1px solid rgba(14,26,68,.08)}
+.tt-cr:first-child{border-top:0}
+.tt-cl{padding:22px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.tt-cl b{font-size:17px;line-height:22px;font-weight:800;color:#0E1A44}
+.tt-cl small{font-size:13px;line-height:18px;color:#6B7290}
+.tt-pill{font-style:normal;font-family:'Anton',Impact,sans-serif;font-size:15px;line-height:1;letter-spacing:.06em;background:#0E1A44;color:#D4F23A;padding:5px 10px 4px;border-radius:999px;margin-bottom:6px}
+.tt-cv{display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 12px;font-family:'Anton',Impact,sans-serif;font-size:26px;line-height:1.05;color:#8A90A6;text-transform:uppercase}
+.tt-cus{background:#0E1A44;color:#D4F23A}
+.tt-ch>div{padding:20px 12px;display:flex;align-items:center;justify-content:center;text-align:center}
+.tt-ch>div:first-child{justify-content:flex-start;padding-left:24px}
+.tt-ch-k{font:800 12px/1 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6B7290}
+.tt-ch-us{font-family:'Anton',Impact,sans-serif;font-size:22px;line-height:.95;color:#fff!important;letter-spacing:.02em}
+.tt-ch-them{font:800 12px/1.35 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6B7290}
+.tt-cr:last-child .tt-cus{border-bottom-left-radius:0}
+@media (max-width:860px){.tt-cr{grid-template-columns:1.15fr 1fr 1fr}.tt-cl{padding:16px 14px}.tt-cl b{font-size:14px;line-height:18px}.tt-cl small{font-size:11px}.tt-cv{font-size:19px;padding:14px 6px}.tt-ch-us{font-size:17px}.tt-ch-them,.tt-ch-k{font-size:10px}.tt-pill{font-size:13px}}
 </style>
 </head>
 <body>
@@ -450,12 +466,15 @@ html,body{overflow-x:clip}
  .tpp-ic{width:52px;height:52px}.tpp-ic svg{width:28px;height:28px}
  .tpp-dots{right:14px;top:auto;bottom:24px;transform:none;flex-direction:row}.tpp-dots i{width:26px;height:6px}.tpp-dots i.on{width:40px;height:6px}
 }
-@media (prefers-reduced-motion:reduce){
- .tpp{height:auto}.tpp-pin{position:relative;height:auto;min-height:100svh;padding:80px 0}
- .tpp-copy{position:relative;left:auto;top:auto;transform:none;width:auto;height:auto;max-width:1240px;margin:0 auto;padding:0 24px;display:grid;gap:56px}
- .tpp-panel{position:relative;opacity:1;transform:none}
- .tpp-cue,.tpp-dots,.tpp canvas,.tpp img,.tpp-shadow{display:none}
-}
+.tt-calm .tpp{height:auto}
+.tt-calm .tpp-pin{position:relative;height:auto;min-height:100svh;padding:80px 0}
+.tt-calm .tpp-copy{position:relative;left:auto;top:auto;transform:none;width:auto;height:auto;max-width:1240px;margin:0 auto;padding:0 24px;display:grid;gap:56px}
+.tt-calm .tpp-panel{position:relative;opacity:1;transform:none}
+.tt-calm .tpp-cue,.tt-calm .tpp-dots,.tt-calm .tpp canvas,.tt-calm .tpp-shadow,.tt-calm .tpp-beam{display:none}
+.tt-calm .tpp-pin{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1240px;margin:0 auto;gap:40px}
+.tt-calm .tpp-copy{order:1}
+.tt-calm #tppBowl{position:relative;order:2;width:min(520px,90%);height:auto;justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+@media (max-width:860px){.tt-calm .tpp-pin{grid-template-columns:1fr}}
 </style>
 <section class="tpp" id="pour" aria-label="What one scoop does: gut, joint and taste">
  <div class="tpp-pin">
@@ -464,7 +483,7 @@ html,body{overflow-x:clip}
   <div class="tpp-floor" id="tppFloor"></div>
   <div class="tpp-shadow" id="tppShadow"></div>
   <canvas id="tppBack"></canvas>
-  <img id="tppBowl" src="img/pour-bowl.webp" width="765" height="526" alt="" loading="lazy" decoding="async">
+  <img id="tppBowl" src="img/pour-bowl2.webp" width="800" height="704" alt="A bowl of kibble with powder sprinkled evenly over the top" decoding="async">
   <canvas id="tppFront"></canvas>
   <div class="tpp-copy tpp-one"><p class="tpp-eye">The daily sprinkle</p><h2 class="tpp-h">One scoop.<br>Any bowl.</h2><p class="tpp-sub">Wet or dry food. Sprinkle it on and serve.</p></div>
   <div class="tpp-vig"></div>
@@ -479,14 +498,14 @@ html,body{overflow-x:clip}
  var bowl=$('tppBowl'),cb=$('tppBack'),cf=$('tppFront'),cue=$('tppCue'),floor=$('tppFloor'),shadow=$('tppShadow'),beam=$('tppBeam'),glow=pin.querySelector('.tpp-glow');
  var panels=[].slice.call(pin.querySelectorAll('.tpp-panel')),dots=[].slice.call(pin.querySelectorAll('.tpp-dots i'));
  var xb=cb.getContext('2d'),xf=cf.getContext('2d');
- var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var reduce=document.documentElement.classList.contains('tt-calm');
  if(reduce)return;
  function cl(v,a,b){return v<a?a:v>b?b:v}
  function seg(p,a,b){return cl((p-a)/(b-a),0,1)}
  function ez(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
  function img(src){var i=new Image();i.decoding='async';i.src=src;return i}
  var STR=null,MND=null;
- var BW={w:765,h:526,cy:.2,rx:.40,ry:.12};
+ var BW={w:800,h:704,cy:.36,rx:.40,ry:.30};
  var FLOW=[.04,.92],ST={w:360,h:416,core:.55};
  var PAN=[[0,.33],[.33,.66],[.66,1.01]];
  var W=0,H=0,dpr=1,L={},K=1,seed=7;
@@ -580,7 +599,7 @@ html,body{overflow-x:clip}
  var last=-1,vis=false,ready=false,raf=0;
  function loop(){raf=0;if(!vis||!ready)return;render(progress());raf=requestAnimationFrame(loop)}
  function start(){if(ready)return;ready=true;bowl.loading='eager';
-  STR=img('img/pour-stream.webp');MND=img('img/pour-mound.webp');layout()}
+  STR=img('img/pour-stream.webp');layout()}
  if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){start();if(!raf)raf=requestAnimationFrame(loop)}},{rootMargin:'200px 0px'}).observe(sec)}else{vis=true;start();loop()}
  window.addEventListener('resize',function(){if(ready)layout()});
 })();
@@ -605,17 +624,11 @@ html,body{overflow-x:clip}
 <div class="tt-wave" aria-hidden="true" style="--wa:#0E1A44;--wb:#D4F23A;--wc:#F6F1E6"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
 <section class="tt-sec tt-bone tt-cmp" aria-label="One scoop, not four">
 <div class="tt-wrap tt-cmp-grid">
-<div class="tt-cmp-copy"><p class="tt-eyebrow"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>Why one scoop</p><h2 class="tt-h2">One scoop.<br>Not four.</h2><p class="tt-lead">Many all in one powders ask a big dog for 2 to 4 scoops a day, so the jar is gone in a week or two. Ours is so concentrated that one scoop is the whole day, and one jar lasts the month.</p>
+<div class="tt-cmp-copy"><p class="tt-eyebrow"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>Why one scoop</p><h2 class="tt-h2">One scoop.<br>Not four.</h2><p class="tt-lead">Most all in one powders spread small doses across 2 to 4 scoops a day. Ours packs 10 billion live cultures and 2,000 mg of green lipped mussel into one scoop, so one jar lasts the month.</p>
 <img class="tt-cmp-jar" loading="lazy" src="img/jar/jar-+00.webp" width="760" height="1019" alt="A Tummy Theory jar"></div>
 <div>
-<div class="tt-table tt-table2" role="table" aria-label="Tummy Theory compared with a typical all in one powder">
-<div class="tt-tr tt-th" role="row"><span role="columnheader">For a 60 lb dog</span><span role="columnheader" class="tt-us">Tummy Theory</span><span role="columnheader">Typical all in one powder</span></div>
-<div class="tt-tr" role="row"><span role="rowheader"><b>Scoops a day</b></span><span class="tt-us"><span class="tt-big">1</span></span><span><span class="tt-big tt-dim">2 to 4</span></span></div>
-<div class="tt-tr" role="row"><span role="rowheader"><b>One jar lasts</b></span><span class="tt-us"><span class="tt-big">30 days</span></span><span><span class="tt-big tt-dim">1 to 2 weeks</span></span></div>
-<div class="tt-tr" role="row"><span role="rowheader"><b>Green lipped mussel</b>For joints</span><span class="tt-us">2,000 mg</span><span>Little or none</span></div>
-
-</div>
-<p class="tt-note">Based on the feeding charts and labels of popular all in one dog powders, Nov 2026.</p>
+<div class="tt-ct" role="table" aria-label="Tummy Theory compared with a typical all in one dog powder"><div class="tt-cr tt-ch" role="row"><div role="columnheader"><span class="tt-ch-k">At a glance</span></div><div role="columnheader" class="tt-cus tt-ch-us">TUMMY<br>THEORY</div><div role="columnheader" class="tt-ch-them">Typical all in one powder</div></div><div class="tt-cr" role="row"><div class="tt-cl" role="rowheader"><i class="tt-pill">GUT</i><b>Live cultures</b><small>per scoop</small></div><div class="tt-cv tt-cus" role="cell">10 billion</div><div class="tt-cv" role="cell">0.25 to 5 billion</div></div><div class="tt-cr" role="row"><div class="tt-cl" role="rowheader"><i class="tt-pill">JOINT</i><b>Green lipped mussel</b><small>per scoop</small></div><div class="tt-cv tt-cus" role="cell">2,000 mg</div><div class="tt-cv" role="cell">0 to 60 mg</div></div><div class="tt-cr" role="row"><div class="tt-cl" role="rowheader"><b>Scoops a day</b><small>for a 60 lb dog</small></div><div class="tt-cv tt-cus" role="cell">1</div><div class="tt-cv" role="cell">2 to 4</div></div><div class="tt-cr" role="row"><div class="tt-cl" role="rowheader"><b>One jar lasts</b><small>for a 60 lb dog</small></div><div class="tt-cv tt-cus" role="cell">30 days</div><div class="tt-cv" role="cell">1 to 2 weeks</div></div></div>
+<p class="tt-note">Typical range from the labels and feeding charts of popular all in one dog powders sold in Canada and the US, checked Dec 1, 2026.</p>
 </div></div></section>
 <div class="tt-wave" aria-hidden="true" style="--wa:#F6F1E6;--wb:#0E1A44;--wc:#D4F23A"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
 <section class="tt-sec tt-lime">

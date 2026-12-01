@@ -255,6 +255,36 @@ html,body{overflow-x:clip}
 .tt-card figcaption b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:.01em}
 .tt-drift{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 @media (prefers-reduced-motion:reduce){.tt-drift{display:none}}
+.tt-wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.tt-h2{margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(46px,5.8vw,86px);line-height:.96;text-transform:uppercase;color:#0E1A44}
+.tt-lead{margin:0;font-size:20px;line-height:30px;color:#0E1A44;max-width:460px}
+.tt-cmp{padding:96px 0}
+.tt-cmp-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
+.tt-cmp-copy{display:flex;flex-direction:column;gap:20px}
+.tt-cmp-jar{width:200px;height:auto;margin-top:8px;filter:drop-shadow(0 20px 30px rgba(14,26,68,.3))}
+.tt-table{background:#fff;border-radius:28px;box-shadow:12px 12px 0 #0E1A44;border:3px solid #0E1A44;overflow:hidden}
+.tt-tr{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;align-items:stretch;border-top:1px solid rgba(14,26,68,.12)}
+.tt-tr>span{padding:18px 14px;text-align:center;font-size:15px;color:#4B5470;display:flex;align-items:center;justify-content:center}
+.tt-tr>span[role=rowheader]{text-align:left;flex-direction:column;align-items:flex-start;gap:2px;padding-left:22px}
+.tt-tr>span[role=rowheader] b{font-size:18px;color:#0E1A44}
+.tt-th{border-top:0}.tt-th>span{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#0E1A44}
+.tt-tr .tt-us{background:#0E1A44;color:#D4F23A}
+.tt-th .tt-us{font-family:'Anton',Impact,sans-serif;font-size:20px;letter-spacing:.02em;font-weight:400}
+.tt-y{font-size:24px;font-weight:800;color:#0E1A44}.tt-us .tt-y{color:#D4F23A}
+.tt-no{font-size:22px;color:#B8BDCB}
+.tt-fit{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.tt-fit li{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700;color:#0E1A44}
+.tt-fit li:before{content:"\2713";flex:none;width:30px;height:30px;border-radius:50%;background:#0E1A44;color:#D4F23A;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.tt-how{padding:96px 0 40px}
+.tt-steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tt-steps li{position:relative;background:#fff;border:3px solid #0E1A44;border-radius:24px;padding:28px 24px 26px;box-shadow:8px 8px 0 #D4F23A;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:26px;color:#4B5470}
+.tt-steps b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:40px;line-height:1;color:#0E1A44;text-transform:uppercase}
+.tt-step-n{position:absolute;right:20px;top:18px;font-family:'Anton',Impact,sans-serif;font-size:56px;line-height:1;color:#D4F23A;-webkit-text-stroke:2px #0E1A44}
+.tt-trust{list-style:none;margin:48px 0 0;padding:24px 0 0;border-top:2px solid rgba(14,26,68,.15);display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tt-trust li{display:flex;flex-direction:column;gap:2px;font-size:14px;color:#4B5470}
+.tt-trust b{font-size:18px;color:#0E1A44}
+@media (max-width:860px){.tt-cmp-grid{grid-template-columns:1fr;gap:36px}.tt-cmp-jar{display:none}.tt-tr{grid-template-columns:1.3fr .9fr .8fr .8fr}.tt-tr>span{padding:14px 6px;font-size:12px}.tt-tr>span[role=rowheader]{padding-left:14px}.tt-tr>span[role=rowheader] b{font-size:15px}.tt-th>span{font-size:10px}.tt-th .tt-us{font-size:14px}.tt-steps{grid-template-columns:1fr}.tt-trust{grid-template-columns:1fr 1fr}}
+.tt-wave{z-index:0!important}.tt-wave+.tt-sec,.tt-wave+.tt-foot{margin-top:-4px;position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -490,13 +520,24 @@ html,body{overflow-x:clip}
 
 
 
-<div class="tt-wave" aria-hidden="true" style="--wa:#0E1A44;--wb:#F6F1E6;--wc:#D4F23A"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
+<div class="tt-wave" aria-hidden="true" style="--wa:#0E1A44;--wb:#D4F23A;--wc:#F6F1E6"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
+<section class="tt-sec tt-bone tt-cmp" aria-label="One scoop does the job of two">
+<div class="tt-wrap tt-cmp-grid">
+<div class="tt-cmp-copy"><p class="tt-eyebrow"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>Why one scoop</p><h2 class="tt-h2">One scoop does the job of two.</h2><p class="tt-lead">Most big dogs end up on a probiotic and a joint chew. Tummy Theory puts both in one scoop, at big dog doses.</p>
+<img class="tt-cmp-jar" loading="lazy" src="img/jar-hero.webp" width="760" height="1019" alt="A Tummy Theory jar"></div>
+<div class="tt-table" role="table" aria-label="What one scoop covers">
+<div class="tt-tr tt-th" role="row"><span role="columnheader"></span><span role="columnheader" class="tt-us">Tummy Theory</span><span role="columnheader">A probiotic</span><span role="columnheader">A joint chew</span></div>
+<div class="tt-tr" role="row"><span role="rowheader"><b>Gut</b>10 billion live cultures</span><span class="tt-us"><span class="tt-y" aria-label="Yes">&#10003;</span></span><span><span class="tt-y" aria-label="Yes">&#10003;</span></span><span><span class="tt-no" aria-label="No">&mdash;</span></span></div><div class="tt-tr" role="row"><span role="rowheader"><b>Joint</b>2,000 mg green lipped mussel</span><span class="tt-us"><span class="tt-y" aria-label="Yes">&#10003;</span></span><span><span class="tt-no" aria-label="No">&mdash;</span></span><span><span class="tt-y" aria-label="Yes">&#10003;</span></span></div><div class="tt-tr" role="row"><span role="rowheader"><b>One thing to give</b>One scoop on their food</span><span class="tt-us"><span class="tt-y" aria-label="Yes">&#10003;</span></span><span><span class="tt-no" aria-label="No">&mdash;</span></span><span><span class="tt-no" aria-label="No">&mdash;</span></span></div><div class="tt-tr" role="row"><span role="rowheader"><b>Made for big dogs</b>Dosed for 50 lb and up</span><span class="tt-us"><span class="tt-y" aria-label="Yes">&#10003;</span></span><span><span class="tt-no" aria-label="No">&mdash;</span></span><span><span class="tt-no" aria-label="No">&mdash;</span></span></div>
+</div></div></section>
+<div class="tt-wave" aria-hidden="true" style="--wa:#F6F1E6;--wb:#0E1A44;--wc:#D4F23A"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
 <section class="tt-sec tt-lime">
 <div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 112px; padding-bottom: 112px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 64px">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <p class="tt-eyebrow"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>Why big dogs</p>
 <h2 style="margin: 0; font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(46px, 5.8vw, 86px); line-height: .96; letter-spacing: .005em; text-transform: uppercase; color: #0E1A44">More dog. More gut. More joint.</h2>
 <p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 30px; color: #0E1A44">A big dog needs a big dog dose. One scoop covers it.</p>
+<ul class="tt-fit" aria-label="Made for you if">
+<li>Your dog is 50 lb or more</li><li>You juggle a probiotic and a joint chew</li><li>Your dog is fussy about add ons</li><li>You want a short ingredient list</li></ul>
 </div>
 <div style="flex: 1.5 1 560px; min-width: 0; border-radius: 32px; overflow: hidden; aspect-ratio: 16 / 10; box-shadow: 14px 14px 0 #0E1A44">
 <img loading="lazy" src="img/e696f290b8c1c5de8ecb722e6ed18064.webp" alt="A German shepherd, a black Labrador and a Great Dane sit side by side" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
@@ -531,6 +572,19 @@ html,body{overflow-x:clip}
 </section>
 
 <div class="tt-wave" aria-hidden="true" style="--wa:#0E1A44;--wb:#D4F23A;--wc:#F6F1E6"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
+<section class="tt-sec tt-bone tt-how" aria-label="How to use">
+<div class="tt-wrap"><p class="tt-eyebrow"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>The daily ritual</p><h2 class="tt-h2">Scoop. Sprinkle. Done.</h2>
+<ol class="tt-steps">
+<li><span class="tt-step-n">1</span><b>Scoop</b>One scoop for dogs 50 lb and up. Half for 20 to 49 lb.</li>
+<li><span class="tt-step-n">2</span><b>Sprinkle</b>On their usual food, wet or dry. No pills, no chews.</li>
+<li><span class="tt-step-n">3</span><b>Every day</b>One jar is 30 days. Same time, same bowl.</li>
+</ol>
+<ul class="tt-trust" aria-label="Quality">
+<li><b>Lab tested</b>Every batch, before we sell</li>
+<li><b>Made in Canada</b>Small batches in Ontario</li>
+<li><b>Short list</b>Fewer ingredients, bigger doses</li>
+<li><b>Liver first</b>Built for taste</li>
+</ul></div></section>
 <section class="tt-sec tt-bone">
 <div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 112px; padding-bottom: 112px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 72px">
 <div style="flex: 1 1 360px; min-width: 0; max-width: 500px; border-radius: 32px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: -14px 14px 0 #D4F23A">

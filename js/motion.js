@@ -52,6 +52,7 @@
   var sticky = document.getElementById('ttSticky');
   var offer = document.getElementById('offer');
   var hero = document.querySelector('.hb');
+  var forms = [].slice.call(document.querySelectorAll('.tt-form-wrap, .tt-joined'));
   var specks = [].slice.call(document.querySelectorAll('.tt-specks i'));
   var lastY = window.scrollY, ticking = false;
   function onScroll() {
@@ -63,8 +64,7 @@
     }
     if (sticky && hero && offer) {
       var heroGone = hero.getBoundingClientRect().bottom < 0;
-      var o = offer.getBoundingClientRect();
-      var offerIn = o.top < window.innerHeight && o.bottom > 0;
+      var offerIn = forms.some(function (f) { var o = f.getBoundingClientRect(); return o.height > 0 && o.top < window.innerHeight && o.bottom > 0; });
       sticky.classList.toggle('is-on', heroGone && !offerIn);
     }
     if (!reduce && specks.length) {   // read every position first, then write, so the browser lays out once

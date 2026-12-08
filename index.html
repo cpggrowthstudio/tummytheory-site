@@ -187,7 +187,7 @@ html,body{overflow-x:clip}
 @keyframes ttBob{0%,100%{translate:0 0}50%{translate:0 -12px}}
 /* rotating badge on the hero jar */
 .tt-tubstage{position:relative}
-.tt-badge{position:absolute;z-index:2;width:clamp(96px,11vw,150px);height:auto;right:14%;top:9%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+.tt-badge{position:absolute;z-index:2;width:clamp(96px,11vw,150px);height:auto;left:6%;top:6%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
 .tt-badge-ring{transform-origin:100px 100px;animation:ttSpin 18s linear infinite}
 @keyframes ttSpin{to{transform:rotate(360deg)}}
 .js-motion .tt-badge{opacity:0;transform:scale(.6) rotate(-30deg);animation:ttPop .8s .7s cubic-bezier(.3,1.5,.5,1) forwards}
@@ -229,7 +229,7 @@ html,body{overflow-x:clip}
 /* sticky mobile CTA */
 .tt-sticky{font-family:'Schibsted Grotesk',system-ui,sans-serif;position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:70;display:none;align-items:center;justify-content:center;min-height:54px;border-radius:9999px;background:#D4F23A;color:#0E1A44;font-weight:800;font-size:17px;text-decoration:none;border:3px solid #0E1A44;box-shadow:0 10px 24px rgba(0,0,0,.25);transform:translateY(140%)}
 .tt-sticky.is-on{transform:none}
-@media (max-width:860px){.tt-sticky{display:flex}.tt-badge{right:6%;top:6%}.tt-marquee{margin-top:-10px}}
+@media (max-width:860px){.tt-sticky{display:flex}.tt-badge{left:4%;right:auto;top:4%}.tt-marquee{margin-top:-10px}}
 .tt-calm .tt-marquee-track,.tt-calm .tt-badge-ring,.tt-calm .tt-specks i,.tt-calm .tt-instage img{animation:none!important}
 .tt-calm .hx-photo.tt-tubstage>img.tt-tub{animation:none!important}
 .tt-calm.js-motion .tt-line>.hx-num,.tt-calm.js-motion .tt-badge{animation:none;transform:none;opacity:1}
@@ -465,6 +465,7 @@ html.tt-calm{scroll-behavior:auto}
  .tt-cta-in{padding-top:40px!important;padding-bottom:40px!important}
  .tt-namesticker{width:112px;top:-10%;right:0;border-width:3px}.tt-namesticker span{font-size:8px}.tt-namesticker b{font-size:28px}
 }
+.tt-foot a[href^=http]{display:inline-block;padding:12px 4px}
 </style>
 </head>
 <body>
@@ -562,7 +563,7 @@ html.tt-calm{scroll-behavior:auto}
 <div class="tt-wave" aria-hidden="true" style="--wa:#D4F23A;--wb:#F6F1E6;--wc:#0E1A44"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
 <section class="tt-sec tt-navy tt-ing" aria-label="What's in it">
 <div class="tt-wrap"><div class="tt-ing-head"><p class="tt-eyebrow" style="color:#D4F23A"><svg class="tt-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18Z" fill="currentColor"/></svg>What's in it</p><h2 class="tt-h2" style="color:#fff">Five ingredients.<br>Big dog doses.</h2></div>
-<ul class="tt-ing-g"><li class="tt-ing-c"><div class="tt-ing-ph"><img loading="lazy" src="img/ing/liver-cut.webp" width="800" height="800" alt="Dried liver pieces"></div><span class="tt-ing-k">First ingredient</span><h3>Liver</h3><p>Hydrolyzed chicken liver, 2,200 mg. The reason they eat it.</p></li><li class="tt-ing-c"><div class="tt-ing-ph"><img loading="lazy" src="img/ing/mussel-cut.webp" width="800" height="800" alt="Green lipped mussel shells and powder"></div><span class="tt-ing-k">For joints</span><h3>Green lipped mussel</h3><p>2,000 mg from New Zealand, for healthy joints.</p></li><li class="tt-ing-c"><div class="tt-ing-ph"><img loading="lazy" src="img/ing/cultures-cut.webp" width="800" height="800" alt="A small mound of probiotic powder"></div><span class="tt-ing-k">For the gut</span><h3>Live cultures</h3><p><em>Bacillus coagulans</em>, 10 billion a scoop, for healthy digestion.</p></li><li class="tt-ing-c"><div class="tt-ing-ph"><img loading="lazy" src="img/ing/fos-cut.webp" width="800" height="800" alt="Chicory root and fibre powder"></div><span class="tt-ing-k">Feeds the good bacteria</span><h3>FOS</h3><p>Prebiotic fibre from chicory root, 500 mg.</p></li><li class="tt-ing-c"><div class="tt-ing-ph"><img loading="lazy" src="img/ing/glucosamine-cut.webp" width="800" height="800" alt="A mound of white glucosamine powder"></div><span class="tt-ing-k">Joint staple</span><h3>Glucosamine HCl</h3><p>500 mg in every scoop.</p></li></ul></div></section>
+<ul class="tt-ing-g"><li class="tt-ing-c"><div class="tt-ing-ph"><img loading="lazy" src="img/ing/liver-cut.webp" width="800" height="800" alt="Dried liver pieces"></div><span class="tt-ing-k">First ingredient</span><h3>Liver</h3><p>Hydrolyzed liver, 2,200 mg. The reason they eat it.</p></li><li class="tt-ing-c"><div class="tt-ing-ph"><img loading="lazy" src="img/ing/mussel-cut.webp" width="800" height="800" alt="Green lipped mussel shells and powder"></div><span class="tt-ing-k">For joints</span><h3>Green lipped mussel</h3><p>2,000 mg from New Zealand, for healthy joints.</p></li><li class="tt-ing-c"><div class="tt-ing-ph"><img loading="lazy" src="img/ing/cultures-cut.webp" width="800" height="800" alt="A small mound of probiotic powder"></div><span class="tt-ing-k">For the gut</span><h3>Live cultures</h3><p><em>Bacillus coagulans</em>, 10 billion a scoop, for healthy digestion.</p></li><li class="tt-ing-c"><div class="tt-ing-ph"><img loading="lazy" src="img/ing/fos-cut.webp" width="800" height="800" alt="Chicory root and fibre powder"></div><span class="tt-ing-k">Feeds the good bacteria</span><h3>FOS</h3><p>Prebiotic fibre from chicory root, 500 mg.</p></li><li class="tt-ing-c"><div class="tt-ing-ph"><img loading="lazy" src="img/ing/glucosamine-cut.webp" width="800" height="800" alt="A mound of white glucosamine powder"></div><span class="tt-ing-k">Joint staple</span><h3>Glucosamine HCl</h3><p>500 mg in every scoop.</p></li></ul></div></section>
 
 
 <div class="tt-wave" aria-hidden="true" style="--wa:#0E1A44;--wb:#D4F23A;--wc:#D4F23A"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 34C180 6 360 6 540 30S900 62 1080 36 1350 8 1440 22V90H0Z"/><path class="w2" d="M0 58C200 34 380 36 560 54S920 82 1100 60 1340 38 1440 50V90H0Z"/></svg></div>
@@ -669,7 +670,7 @@ html.tt-calm{scroll-behavior:auto}
 </details>
 <details style="border-top: 1px solid rgba(14,26,68,.16); padding: 4px 0">
 <summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; font-size: 20px; line-height: 28px; font-weight: 700; color: #0E1A44">Why big dogs?<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 9999px; background: #D4F23A; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0E1A44" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
-<p style="margin: 0 0 24px; max-width: 620px; font-size: 18px; line-height: 28px; color: #4B5470">More dog. More gut. More joint. One scoop covers it.</p>
+<p style="margin: 0 0 24px; max-width: 620px; font-size: 18px; line-height: 28px; color: #4B5470">A big dog has more gut and more joint to look after, so one scoop is a full big dog dose: 10 billion live cultures and 2,000 mg green lipped mussel.</p>
 </details>
 <div style="border-top: 1px solid rgba(14,26,68,.16)"></div>
 </div>
